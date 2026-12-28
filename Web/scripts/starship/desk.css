@@ -1,0 +1,8 @@
+#go-back{display:grid;place-items:center;padding-right:12px;height:37px;color:var(--ink);border-right:1px solid var(--rule);flex-shrink:0}
+#brand #go-back svg{width:22px;height:22px;display:block}
+#go-back:hover,#go-back:focus-visible{color:#a04612}
+#again{justify-self:center}
+#loading #message{max-width:330px;line-height:1.8}
+@media(max-width:1030px){.meta{display:none}}
+@media(max-width:480px){#brand>svg{display:none}#brand{gap:8px}#go-back{padding-right:7px}#brand #go-back svg{width:19px;height:19px}}
+@media(max-width:360px){.tools{gap:5px}#brand small{letter-spacing:0}header{padding-inline:8px}#go-back{padding-right:3px}}

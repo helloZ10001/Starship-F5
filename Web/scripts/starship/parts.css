@@ -1,0 +1,36 @@
+.exit-bench{
+ display:inline-flex;align-items:center;gap:9px;height:39px;color:#ddbf97;font:14px/1.5 var(--sans);
+ text-decoration:none;white-space:nowrap;flex:none
+}
+.exit-bench svg{width:21px;height:21px}
+.exit-bench:hover{color:#fff}
+.exit-bench:focus-visible,#full-image:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top>.exit-bench{padding-right:22px;border-right:1px solid var(--line)}
+.top .wordmark{gap:12px}
+@media(max-width:1005px){
+ .top .flight{display:none}
+}
+@media(max-width:710px){
+ .top>.exit-bench{width:34px;padding:0;border:none;justify-content:center}
+ .top>.exit-bench span{display:none}
+}
+@media(max-width:370px){.wordmark svg{display:none}}
+#app[hidden],#stills[hidden]{display:none!important}
+#stills{display:grid;grid-template-rows:auto auto minmax(50px,1fr) auto;gap:clamp(8px,1.45vh,18px);
+ width:100%;height:100%;padding:8px 16px max(14px,env(safe-area-inset-bottom));text-align:center;
+ background:linear-gradient(180deg,#0c1d2b,#040a13)}
+#stills header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#stills button{min-height:40px;padding:0 12px;background:#192c3f;color:#ccdfed}
+#stills h2{font-size:clamp(18px,2.1vw,30px);margin-top:5px}
+#stills p{color:var(--dim);font-size:13px}
+#stills nav{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
+#stills nav button{padding:0;min-width:clamp(41px,7vw,70px);font:14px/1 var(--mono)}
+#stills button:hover,#stills button[aria-current=true]{color:#1a130d;background:var(--gold)}
+#full-image{width:100%;height:100%;min-height:0;display:block;cursor:zoom-in}
+#alt-image{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:431px){#stills nav{max-width:241px;justify-self:center;gap:6px}#stills nav button{width:52px}}
+@media(max-height:480px) and (min-width:500px){
+ #stills{grid-template-rows:36px minmax(50px,1fr) auto;gap:2px;padding-block:3px}
+ #stills>div{position:absolute;top:9px;left:50%;transform:translateX(-50%)}#stills p{display:none}#stills h2{font-size:14px}
+ #stills button{min-height:34px}
+}

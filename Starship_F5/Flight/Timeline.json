@@ -1,0 +1,141 @@
+{
+ "shots": [
+  {
+   "code": "H01",
+   "stem": "H01_Ascent",
+   "scene": "16    /    热分离",
+   "frame": 38,
+   "first": 1,
+   "last": 75,
+   "title": "两级一体",
+   "camera": "H01_Ascent    /    两级一体",
+   "lens": 32.68711
+  },
+  {
+   "code": "H02",
+   "stem": "H02_Interstage",
+   "scene": "16    /    热分离",
+   "frame": 113,
+   "first": 76,
+   "last": 150,
+   "title": "级间点火",
+   "camera": "H02_Interstage    /    级间点火",
+   "lens": 34.61538
+  },
+  {
+   "code": "H03",
+   "stem": "H03_Departure",
+   "scene": "16    /    热分离",
+   "frame": 188,
+   "first": 151,
+   "last": 225,
+   "title": "飞船脱离",
+   "camera": "H03_Departure    /    飞船脱离",
+   "lens": 36.76596
+  },
+  {
+   "code": "H04",
+   "stem": "H04_Divergence",
+   "scene": "16    /    热分离",
+   "frame": 263,
+   "first": 226,
+   "last": 300,
+   "title": "两级分离",
+   "camera": "H04_Divergence    /    两级分离",
+   "lens": 34.9763
+  },
+  {
+   "code": "H05",
+   "stem": "H05_Freefall",
+   "scene": "17    /    弧光之上",
+   "frame": 38,
+   "first": 1,
+   "last": 75,
+   "title": "弧光之上",
+   "camera": "H05_Freefall    /    弧光之上",
+   "lens": 33.78461
+  },
+  {
+   "code": "H06",
+   "stem": "H06_Above_clouds",
+   "scene": "17    /    弧光之上",
+   "frame": 113,
+   "first": 76,
+   "last": 150,
+   "title": "海面与尾舱",
+   "camera": "H06_Above_clouds    /    海面与尾舱",
+   "lens": 39.78947
+  },
+  {
+   "code": "H07",
+   "stem": "H07_Canard",
+   "scene": "17    /    弧光之上",
+   "frame": 188,
+   "first": 151,
+   "last": 225,
+   "title": "前襟翼与鼻锥",
+   "camera": "H07_Canard    /    前襟翼与鼻锥",
+   "lens": 33.51724
+  },
+  {
+   "code": "H08",
+   "stem": "H08_Shield",
+   "scene": "17    /    弧光之上",
+   "frame": 263,
+   "first": 226,
+   "last": 300,
+   "title": "迎风面",
+   "camera": "H08_Shield    /    迎风面",
+   "lens": 35.42857
+  },
+  {
+   "code": "H09",
+   "stem": "H09_Interface",
+   "scene": "18    /    再入辉光",
+   "frame": 38,
+   "first": 1,
+   "last": 75,
+   "title": "入界",
+   "camera": "H09_Interface    /    入界",
+   "lens": 32.89655
+  },
+  {
+   "code": "H10",
+   "stem": "H10_Bow",
+   "scene": "18    /    再入辉光",
+   "frame": 113,
+   "first": 76,
+   "last": 150,
+   "title": "弓形辉光",
+   "camera": "H10_Bow    /    弓形辉光",
+   "lens": 38.88
+  },
+  {
+   "code": "H11",
+   "stem": "H11_Wake",
+   "scene": "18    /    再入辉光",
+   "frame": 188,
+   "first": 151,
+   "last": 225,
+   "title": "尾襟翼与尾流",
+   "camera": "H11_Wake    /    尾襟翼与尾流",
+   "lens": 37.125
+  },
+  {
+   "code": "H12",
+   "stem": "H12_Firefall",
+   "scene": "18    /    再入辉光",
+   "frame": 263,
+   "first": 226,
+   "last": 300,
+   "title": "夜幕下的星舰",
+   "camera": "H12_Firefall    /    夜幕下的星舰",
+   "lens": 35.55
+  }
+ ],
+ "fps": 30,
+ "frames_per_scene": 300,
+ "width": 4096,
+ "height": 2304,
+ "units": "m"
+}

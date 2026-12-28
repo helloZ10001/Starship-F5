@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>星舰部件拆解 · S30 / B12</title>
+<style>/* --style-- */</style>
+<!-- --license-- -->
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M4 16.5 12 21l8-4.5M4 12l8 4.5 8-4.5M3 7.5 12 3l9 4.5-9 4.6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.8a3 3 0 1 1 4.4 2.5c-1.2.64-1.4 1-1.4 2M12 17h.01"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-reduce" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 8V5q0-1 1-1h3m8 0h3q1 0 1 1v3m0 8v3q0 1-1 1h-3m-8 0H5q-1 0-1-1v-3"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 4 7M4 7v5h5"/><path d="M15.5 10a3.4 3.4 0 0 0-5 4M10.5 14a3.4 3.4 0 0 0 5-4" opacity=".65"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M4 15q-4-6 7-7c10-1 15 8 3 8.4M5 10l-.7 5.6 5-.5M12.5 3v18"/></symbol>
+<symbol id="i-guide" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="m8.5 15 1.4-1.2m3.3-2.8 1.4-1.2"/></symbol>
+<symbol id="i-slice" viewBox="0 0 24 24"><path d="M19 8V6l-7-3-7 3v4m0 4v3l7 4 7-4v-4M2 14l14-6 6 2-14 6zM12 15v6"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l1.5-2h7L17 7h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7.5 4.5 12 7.5-12 7.5z" fill="currentColor" stroke-width="1.2"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="m4 4 16 16M18 16q-8 8-16-4 2-3 4-4M10 5.5q7-2 12 6.5l-1.7 2.3"/></symbol>
+<symbol id="i-solo" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5V17l-8 4.5L4 17zM4 7.5l8 4.6 8-4.6M12 12v9.5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M5 17V8h13m-4-4 4 4-4 4M8 19h12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M3 7h13m-9 5h14M3 17h13"/><circle cx="19" cy="7" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="19" cy="17" r="1"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+</defs>
+</svg>
+<main id="app">
+  <header class="top">
+    <div class="wordmark"><svg viewBox="0 0 43 44" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m4 26 15 8 19-11M4 33l15 8 19-11" stroke="#bcddf9" stroke-width="2.35"/>
+          <path d="m4 14 18-11 16 8.5-19 11z" stroke="#f1b16f" fill="#e7a66a" fill-opacity=".11" stroke-width="2.45"/>
+          <path d="M19 24v7M4 17v6m34-9v6" stroke="#8aa6bf" stroke-dasharray=".6 2.9" stroke-width="1.4"/>
+        </g>
+    </svg><h1>星舰部件拆解</h1></div>
+    <span class="flight">FLIGHT 05 <i>/</i> S30 + B12</span>
+    <div class="actions">
+      <button id="find" class="command" title="查找拆解部件（/）" aria-label="查找拆解部件"><svg aria-hidden="true"><use href="#i-search"/></svg><span>查编号或部件名</span><kbd>/</kbd></button>
+      <button id="help" class="tool" title="操作说明（?）" aria-label="操作说明"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+      <button id="full" class="tool" title="切换全屏" aria-label="切换全屏"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+    </div>
+  </header>
+  <button type="button" hidden id="shade" aria-label="收起面板"></button>
+  <nav id="nav" class="rail" aria-label="选择拆解模型">
+    <div class="panelHead"><strong>拆解模型</strong><span class="num" id="studyCount">08</span><button class="tool shut" aria-label="关闭模型列表"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="models" class="scroller"></div>
+    <div class="railFoot"><span>2024.10.13</span><p>构型参考第五次试飞。各层移动路径仅供观察。</p></div>
+  </nav>
+  <section id="centre" aria-label="模型与动画">
+    <div class="titleRow">
+      <button class="tool tray" id="browse" title="拆解模型" aria-label="拆解模型"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+      <div class="titles">
+        <div><span id="seq">E01</span><h2 id="name">海平面型猛禽</h2></div>
+        <p id="about">S30  /  R-01</p>
+      </div>
+      <div class="commands">
+        <button id="fit" class="tool" title="回到初始视角（Home）" aria-label="回到初始视角"><svg aria-hidden="true"><use href="#i-fit"/></svg></button>
+        <button id="spin" class="tool" title="自动旋转（R）" aria-label="自动旋转" aria-pressed="false"><svg aria-hidden="true"><use href="#i-spin"/></svg></button>
+        <button id="guides" class="tool" title="对位虚线（G）" aria-label="对位虚线" aria-pressed="true"><svg aria-hidden="true"><use href="#i-guide"/></svg></button>
+        <button id="section" class="tool" title="剖切模型（C）" aria-label="剖切模型" aria-pressed="false"><svg aria-hidden="true"><use href="#i-slice"/></svg></button>
+        <button id="save" class="tool" title="保存当前视角为 PNG" aria-label="保存当前视角"><svg aria-hidden="true"><use href="#i-camera"/></svg></button>
+      </div>
+      <button id="menu" class="tool tray" aria-label="结构层与部件" title="结构层与部件"><svg aria-hidden="true"><use href="#i-layers"/></svg></button>
+    </div>
+    <div id="view" tabindex="0" aria-label="拖动旋转，滚轮缩放，点按选择，双击聚焦">
+      <div id="tools" hidden><button id="unsolo"><svg aria-hidden="true"><use href="#i-exit"/></svg><span>退出单独查看</span></button><button id="unpick" aria-label="取消选择"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="cutBar" hidden>
+        <button id="plane" title="切换切面方向">视线</button>
+        <input type="range" id="depth" min="0" max="100" value="42" aria-label="剖切深度">
+        <output id="cutVal">42%</output>
+        <button id="cutExit" class="tool" title="关闭剖切" aria-label="关闭剖切"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <svg id="axis" viewBox="-40 -40 80 80" aria-hidden="true"></svg>
+      <div id="ruler"><span id="units">1 m</span><div id="bar"></div></div>
+      <div class="zoom"><button id="plus" class="tool" aria-label="放大" title="放大"><svg aria-hidden="true"><use href="#i-plus"/></svg></button><button id="minus" class="tool" aria-label="缩小" title="缩小"><svg aria-hidden="true"><use href="#i-minus"/></svg></button></div>
+      <div id="choose" hidden><button id="info"></button><button id="zoomItem" title="聚焦（F）" aria-label="聚焦"><svg aria-hidden="true"><use href="#i-fit"/></svg></button><button id="isolate" title="单独查看（I）" aria-label="单独查看"><svg aria-hidden="true"><use href="#i-solo"/></svg></button><button id="deselect" title="取消选择" aria-label="取消选择"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="load"><div id="loader"></div><span id="loading">准备三维视图</span></div>
+    </div>
+    <div class="stageFoot">
+      <div class="hint"><span>拖动旋转</span><i></i><span>右键平移</span><i></i><span>滚轮缩放</span><i></i><span>点选零件</span></div>
+      <div class="touchHint">双指缩放与平移 · 轻点选择</div>
+      <span id="phase">展开</span>
+    </div>
+    <div class="deck">
+      <button id="play" aria-label="播放拆解动画" title="播放或暂停（空格）"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+      <div class="timeline">
+        <div id="scrub"><i></i><input id="seek" type="range" min="1" max="300" value="150" step="1" aria-label="拆解动画帧"></div>
+        <div id="stops"><button data-f="1">合拢</button><button data-f="75">分层</button><button data-f="150">展开</button><button data-f="225">回装</button><button data-f="300">复位</button></div>
+      </div>
+      <div class="clock"><strong id="frame">150</strong><span> / 300</span></div>
+      <button id="speed" title="切换播放速度" aria-label="切换播放速度">1×</button>
+    </div>
+  </section>
+  <aside id="rail" class="rail" aria-label="结构层与部件">
+    <div class="panelHead"><strong>结构层</strong><span class="num" id="layerCount"></span><button id="showAll" title="恢复所有结构层（H）">全部显示</button><button class="tool shut" aria-label="关闭结构层"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="scroller" id="layerScroll">
+      <div id="layers"></div>
+      <section id="inspector" aria-label="部件信息"></section>
+    </div>
+  </aside>
+</main>
+<dialog id="lookup" aria-label="搜索拆解部件">
+  <div class="lookupTop"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" autocomplete="off" spellcheck="false" placeholder="搜索 P 编号、名称、发动机位…" aria-label="部件编号或名称"><button class="tool dismiss" aria-label="关闭搜索"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="summary"></div>
+  <div class="scroller" id="results"></div>
+  <div class="searchFoot">↑ ↓ 选择　↵ 定位　Esc 退出</div>
+</dialog>
+<dialog id="book" aria-label="操作说明">
+  <div class="dialogHead"><h2>如何查看拆解模型</h2><button class="tool dismiss" aria-label="关闭说明"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="scroller">
+    <div class="lead">选择一个模型，拖动时间轴或按空格，可看它从合拢到完全展开，再回到原位。每组 300 帧，按 30 帧／秒播放。</div>
+    <h3>观察结构</h3>
+    <p>拖动旋转，滚轮缩放，按右键或按住 Shift 拖动平移。触屏可用双指缩放和平移。轻点零件可以高亮，双击可聚焦。用右侧的结构层选择整组，点眼睛隐藏，再点立方体单独查看。</p>
+    <p>剖切时，点方向按钮可切换视线、纵向和横向。橙线标出截边。打开动力舱后，还可以在右栏的机位图中选中一台发动机。</p>
+    <div id="keys"></div>
+    <h3>编号和尺寸</h3>
+    <p>502 个 P 编号与整箭索引一致。尺寸指零件在合拢状态下沿总装 X、Y、Z 轴的包围盒，标尺对应当前模型的正交投影。机位图按模型底视图排列。</p>
+    <p>本模型参考第五次试飞的 S30 与 B12，细部含示意。位移和拆解顺序用于展示结构关系。请勿用于真实设备的制造或检修。</p>
+  </div>
+</dialog>
+<noscript>请在支持 JavaScript 和 WebGL 2 的浏览器中打开此文件。</noscript>
+<script id="manifest" type="application/json">@@MANIFEST@@</script>
+<script id="studies" type="application/json">@@STUDIES@@</script>
+<!-- --vault-- -->
+<script>/* --app-- */</script>
+</body></html>

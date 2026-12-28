@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>星舰与发射塔 · Starbase | Flight 05</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" width="0" height="0">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="i-wide" viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M4 9H9V4M15 4V9H20M4 15H9V20M15 20V15H20"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="16" rx="2.7"/><circle cx="15.7" cy="9" r="1.6"/><path d="M3 16l6-5 6 6 3-3 3 3"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2A2.7 2.7 0 1 1 14 11.1C13 12 12 12 12 14M12 17V17.1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.44 1.44M17.66 17.66l1.44 1.44M19.1 4.9l-1.44 1.44M6.34 17.66l-1.44 1.44"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3A9 9 0 1 0 21 13Z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.74"/><path d="M8 15 15 7H21M15 11H19"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M2 8 12 3 22 8 12 13ZM3 12 12 16.5 21 12M3 16 12 20.5 21 16"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 16 0A8 8 0 0 0 4 12M2 12H7M17 12H22M12 2V7M12 17V22"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6.5 14.5 12 9l5.5 5.5"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="M3 8h4l1.5-3h7L17 8h4v11H3Z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-bottom" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<div id="app">
+  <main id="stage" aria-label="可交互的星舰与发射塔模型"></main>
+  <div class="periphery"></div>
+  <header id="bar">
+    <div class="brand" aria-label="Starbase，第五次飞行">
+      <svg viewBox="0 0 37 38" class="emblem" aria-hidden="true">
+        <path d="M3 34V5H10V34M3 25l7 9M10 24l-7 8M3 15l7 9M10 14 3 23M3 5l7 9M10 5 3 14M10 12H19M10 17l5-5M10 24h9"/>
+        <path d="M24 32V10Q24 6 27.3 2Q30.6 6 30.6 10v22l2.5 3H21.5Z" class="arrow"/><path d="M24 15h6.6M24 19h6.6"/>
+      </svg>
+      <div><b>STARBASE</b><small>FLIGHT&nbsp; 05</small></div>
+    </div>
+    <nav id="modes" aria-label="切换场景">
+      <button data-mode="0" aria-pressed="true">台上总装</button><button data-mode="1" aria-pressed="false">返场捕获</button>
+    </nav>
+    <nav class="right">
+      <button class="withText" id="gallery" title="渲染图集 (G)"><svg><use href="#i-photo"/></svg><span>图集</span></button>
+      <button id="full" title="全屏 (F)" aria-label="全屏"><svg><use href="#i-wide"/></svg></button>
+      <button id="info" title="操作说明 (?)" aria-label="操作说明"><svg><use href="#i-q"/></svg></button>
+    </nav>
+  </header>
+  <aside id="left">
+    <div id="kicker" class="code">PAD A　/　S30 + B12</div>
+    <h1 id="heading">星舰与发射塔</h1>
+    <p class="sub">第五次试飞构型<span>·</span>2024.10.13</p>
+    <section id="views"><h2 class="cap">观察位置</h2><div id="choice"></div></section>
+    <button class="withText" id="switchView"><svg><use href="#i-video"/></svg><span>场站全景</span><svg><use href="#i-up"/></svg></button>
+    <div id="readout" aria-live="off">
+      <div class="speedLine"><span id="moment">整箭就位</span><i></i></div>
+      <div id="numbers"><div><small id="meterName">插头行程</small><b id="meter">0.00</b><em>m</em></div>
+        <div><small>双臂夹角</small><b id="angle">5.1</b><em>°</em></div></div>
+    </div>
+  </aside>
+  <svg id="leaders" width="100%" height="100%" aria-hidden="true"></svg>
+  <div id="pointers"></div>
+  <button id="shade" hidden>恢复接口护罩</button>
+  <div id="rail">
+     <button id="home" title="重置当前视角 (0)" aria-label="重置当前视角"><svg><use href="#i-target"/></svg></button>
+     <button id="labels" title="部件标注 (T)" aria-label="显示或隐藏标注" aria-pressed="true"><svg><use href="#i-tag"/></svg></button>
+     <button id="layers" title="组件显示 (L)" aria-label="组件显示" aria-expanded="false"><svg><use href="#i-layers"/></svg><i></i></button>
+     <button id="light" title="明暗背景 (B)" aria-label="明暗背景"><svg><use href="#i-sun"/></svg></button>
+     <button id="focus" title="沉浸模式 (H)" aria-label="沉浸模式"><svg><use href="#i-hide"/></svg></button>
+  </div>
+  <div id="layerPanel" class="pop" hidden>
+     <h2>组件显示<button id="resetLayers">全部显示</button></h2>
+     <div id="layerGrid"></div>
+  </div>
+  <div id="part" hidden>
+     <div><small id="family"></small><strong id="name"></strong></div>
+     <button id="zoom">靠近</button><button id="unpick" aria-label="取消选择"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="restoreZone"><button id="restore" aria-label="显示界面" title="显示界面"><svg><use href="#i-hide"/></svg></button></div>
+  <footer>
+    <div id="clock">
+      <button id="play" title="播放或暂停 (空格)" aria-label="播放"><svg><use href="#i-play"/></svg></button>
+      <div id="counter"><span id="frame">001</span><small> / 240</small></div>
+      <div id="track">
+        <div class="bar"></div>
+        <div id="marks"></div>
+        <input id="time" type="range" min="1" max="240" step="1" value="1" aria-label="演示帧">
+      </div>
+      <button id="speed" title="调整播放速度" aria-label="调整速度">1×</button>
+    </div>
+    <div class="foot">
+      <div>拖动旋转<span></span>滚轮缩放<span></span>双击聚焦</div>
+      <div>装配与接触位置示意<span></span>时间和读数仅对应模型</div>
+    </div>
+  </footer>
+  <div id="busy"><div class="spinner"></div><div id="msg" role="status">正在装入总装模型</div><button id="fallback" hidden>浏览图集</button></div>
+</div>
+<dialog id="guide">
+ <div class="titleBar"><b>查看说明</b><button data-close aria-label="关闭说明"><svg><use href="#i-x"/></svg></button></div>
+ <div class="helpbody">
+ <div class="code">STARBASE　/　2024.10.13</div>
+ <p>两个场景共用同一座塔架的几何设计。总装场景展示两级插头的抽离、服务臂旋转与复位。捕获场景从返场末段开始，双臂在两侧捕获销下方合拢，接触后托住 B12 下移。</p>
+ <dl>
+  <dt>旋转与移动</dt><dd>单指或左键拖动。双指或右键平移。捏合或滚轮缩放。</dd>
+  <dt>选择部件</dt><dd>点选后按「靠近」查看细节。双击定位。点空白或按 Esc 取消。</dd>
+  <dt>观察位置</dt><dd>按数字 1–7 或点位置名称。0 复位当前视角。点击图中标注也可跳转。总装位置 4 会暂时隐藏接口护罩，换视角时复原。</dd>
+  <dt>时间轴</dt><dd>空格播放或暂停，左右方向键逐帧，Shift 加方向键每次移动十帧。点击下方节点跳转。</dd>
+  <dt>界面</dt><dd>X 换场景，T 切换标注，L 筛选组件，B 切换背景，H 隐藏界面，G 看图集，F 全屏。</dd>
+ </dl>
+ <p class="muted">这是第五次试飞构型的独立外观研究。运动、几何读数与装置布局仅作视觉示意。每段含 240 帧，按 30 帧每秒演示。3D 视图为便携精度，完整场地与高精度材质保存在 Blender 工程中。</p>
+ </div>
+</dialog>
+<dialog id="photos">
+ <div class="titleBar"><div><span id="index"></span> <b id="caption"></b></div>
+  <button data-close aria-label="关闭图集"><svg><use href="#i-x"/></svg></button></div>
+ <div id="photobox">
+  <button aria-label="上一张" id="prev"><svg><use href="#i-back"/></svg></button>
+  <img id="photo" alt="发射场渲染">
+  <button aria-label="下一张" id="next"><svg><use href="#i-next"/></svg></button>
+ </div>
+ <div id="filmstrip"></div>
+</dialog>
+<script type="application/octet-stream" id="launch">@@LAUNCH@@</script>
+<script type="application/octet-stream" id="return">@@RETURN@@</script>
+<script type="application/json" id="data">@@GALLERY@@</script>
+<script>/*APP*/</script>
+<!--
+@@LICENSE@@
+-->
+</body></html>

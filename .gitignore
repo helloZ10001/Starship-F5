@@ -1,0 +1,12 @@
+**/node_modules/
+**/__pycache__/
+**/*.blend[1-9]
+**/.env
+**/.env.*
+**/*.log
+.DS_Store
+Thumbs.db
+/Web/output/
+/Downloads/
+/Full/
+**/Rebuild-*/

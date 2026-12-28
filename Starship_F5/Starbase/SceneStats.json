@@ -1,0 +1,224 @@
+{
+  "units": "metres",
+  "scenes": {
+    "12   /   Starbase   •   总装": {
+      "frame": 1,
+      "objects": 1152,
+      "cameras": 9,
+      "mesh_instances": 1057,
+      "base_triangles": 10285219,
+      "evaluated_triangles": 13476795,
+      "vehicle_meshes": 651,
+      "vehicle_triangles": 10642549
+    },
+    "13   /   Recovery   •   捕获": {
+      "frame": 159,
+      "objects": 923,
+      "cameras": 7,
+      "mesh_instances": 846,
+      "base_triangles": 7614646,
+      "evaluated_triangles": 10083398,
+      "vehicle_meshes": 440,
+      "vehicle_triangles": 7249152
+    },
+    "14   /   Blue hour   •   暮色": {
+      "frame": 1,
+      "objects": 1215,
+      "cameras": 3,
+      "mesh_instances": 1058,
+      "base_triangles": 10286359,
+      "evaluated_triangles": 13477935,
+      "vehicle_meshes": 651,
+      "vehicle_triangles": 10642549
+    },
+    "15   /   Arrival   •   返场瞬间": {
+      "frame": 73,
+      "objects": 953,
+      "cameras": 6,
+      "mesh_instances": 874,
+      "base_triangles": 7629366,
+      "evaluated_triangles": 10098118,
+      "vehicle_meshes": 440,
+      "vehicle_triangles": 7249152
+    }
+  },
+  "views": [
+    {
+      "scene": "12",
+      "name": "A01_Stack",
+      "width": 3600,
+      "height": 5400,
+      "frame": 1
+    },
+    {
+      "scene": "12",
+      "name": "A02_Windward",
+      "width": 5400,
+      "height": 3600,
+      "frame": 1
+    },
+    {
+      "scene": "12",
+      "name": "A03_Swing_arm",
+      "width": 4544,
+      "height": 3064,
+      "frame": 1
+    },
+    {
+      "scene": "12",
+      "name": "A04_Table",
+      "width": 4200,
+      "height": 3320,
+      "frame": 1
+    },
+    {
+      "scene": "12",
+      "name": "A05_Aerial",
+      "width": 4096,
+      "height": 4848,
+      "frame": 1
+    },
+    {
+      "scene": "12",
+      "name": "A06_Access",
+      "width": 3840,
+      "height": 2820,
+      "frame": 46
+    },
+    {
+      "scene": "12",
+      "name": "A07_Crown",
+      "width": 5000,
+      "height": 3328,
+      "frame": 112
+    },
+    {
+      "scene": "12",
+      "name": "A08_Aperture",
+      "width": 4576,
+      "height": 3572,
+      "frame": 1
+    },
+    {
+      "scene": "12",
+      "name": "A09_Pivot",
+      "width": 4212,
+      "height": 3192,
+      "frame": 14
+    },
+    {
+      "scene": "13",
+      "name": "R01_Catch",
+      "width": 4256,
+      "height": 5080,
+      "frame": 159
+    },
+    {
+      "scene": "13",
+      "name": "R02_Horizon",
+      "width": 5728,
+      "height": 3256,
+      "frame": 132
+    },
+    {
+      "scene": "13",
+      "name": "R03_Contact",
+      "width": 4096,
+      "height": 2760,
+      "frame": 132
+    },
+    {
+      "scene": "13",
+      "name": "R04_Arms",
+      "width": 4800,
+      "height": 3200,
+      "frame": 159
+    },
+    {
+      "scene": "13",
+      "name": "R05_Underneath",
+      "width": 3972,
+      "height": 4356,
+      "frame": 226
+    },
+    {
+      "scene": "13",
+      "name": "R06_Guides",
+      "width": 4704,
+      "height": 3696,
+      "frame": 159
+    },
+    {
+      "scene": "13",
+      "name": "R07_Overhead",
+      "width": 4152,
+      "height": 4512,
+      "frame": 159
+    },
+    {
+      "scene": "14",
+      "name": "N01_Twilight",
+      "width": 5670,
+      "height": 3360,
+      "frame": 1
+    },
+    {
+      "scene": "14",
+      "name": "N02_Service",
+      "width": 3720,
+      "height": 5300,
+      "frame": 1
+    },
+    {
+      "scene": "14",
+      "name": "N03_After_dark",
+      "width": 4288,
+      "height": 5680,
+      "frame": 1
+    },
+    {
+      "scene": "15",
+      "name": "F01_Arrival",
+      "width": 4952,
+      "height": 3244,
+      "frame": 73
+    },
+    {
+      "scene": "15",
+      "name": "F02_Glow",
+      "width": 4096,
+      "height": 3472,
+      "frame": 48
+    },
+    {
+      "scene": "15",
+      "name": "F03_Engagement",
+      "width": 4096,
+      "height": 5036,
+      "frame": 101
+    },
+    {
+      "scene": "15",
+      "name": "F04_Wake",
+      "width": 4496,
+      "height": 5292,
+      "frame": 88
+    },
+    {
+      "scene": "15",
+      "name": "F05_Thrusters",
+      "width": 4208,
+      "height": 3840,
+      "frame": 67
+    }
+  ],
+  "unique_meshes": 371,
+  "materials": 131,
+  "fps": 30,
+  "motion_camera": {
+    "scene": "15",
+    "name": "Orbit   /   返场跟拍",
+    "frames": 240,
+    "ratio": "9:16"
+  }
+}

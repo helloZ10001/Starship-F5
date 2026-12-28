@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, viewport-fit=cover">
+<title>星舰 · 第五次试飞 | S30 + B12</title>
+<meta name="description" content="SpaceX 星舰 Flight 5 三维外观模型。离线查看整箭、飞船、助推器、热分离环、猛禽发动机和防热结构。">
+<meta name="theme-color" content="#080f19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23061120' rx='7'/%3E%3Cpath fill='white' d='M5 25L23 5 27 4 26 9 8 27Z'/%3E%3C/svg%3E">
+<!-- --license-- -->
+<style>/* --style-- */</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols"><defs>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M8 6a9 9 0 1 1-4 7M3 4v6h6"/><path d="m10.5 9 5 3-5 3z" fill="currentColor"/></symbol>
+<symbol id="i-slice" viewBox="0 0 24 24"><path d="m7 6 5-3 9 5-9 5-9-5 4-2zm-4 6 9 5 9-5M3 16l9 5 9-5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M9 3H5L3 5v4m12-6h4l2 2v4M3 15v4l2 2h4m6 0h4l2-2v-4"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.85 2.85 0 1 1 4.27 2.4C12 12.2 12 12.7 12 13.6M12 16.8h.01" stroke-width="2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.2"/><circle cx="8" cy="9" r="1.3"/><path d="m4 18 5-4 3 2 4-5 5 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.4" d="m7 4 13 8-13 8Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M2.2 15.6 15.6 2.2l6.2 6.2L8.4 21.8zM5.5 12.3l1.7 1.8m1.7-5.2 2.6 2.6m.8-6 1.7 1.7"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="1.7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol id="i-piece" viewBox="0 0 24 24"><path d="m12 2 8.66 5v10L12 22 3.34 17V7ZM4 7.4 12 12l8-4.6M12 12v9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 4h4v4H3zm0 12h4v4H3zm10-6h4v4h-4zM7 6h14M7 18h14M5 8v8M5 12h8m4 0h4"/></symbol>
+</defs></svg>
+<div id="universe"></div>
+<div id="shell">
+<header>
+  <div class="brand" aria-label="星舰 第五次试飞">
+    <svg class="insignia" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.4"><path d="M44 12a22.3 22.3 0 0 1-28.7 34M10 41A22.3 22.3 0 0 1 38 7" opacity=".75"/>
+      <path d="M4 45C18 43 39 30 50 14" stroke="var(--accent)" stroke-width="1.7"/></g>
+      <g transform="rotate(37 27 27)" fill="currentColor"><path d="M27 5Q23.9 8 24 15v24h6V15q.1-7-3-10Z"/><path d="m24 11-2.1 2v3.5H24zm6 0 2.1 2v3.5H30zm-6 10-2.4 4v4H24zm6 0 2.4 4v4H30zM24 31l-2 1v1h2zm6 0 2 1v1h-2z"/><path fill="var(--accent)" d="M24 41h6l-3 8Z"/></g>
+      <path fill="var(--accent)" d="m15 10 .83 3.2L19 14l-3.17.92L15 18l-.9-3.08L11 14l3.1-.8Z"/>
+    </svg>
+    <strong>STARSHIP</strong><span class="brandcode">FLIGHT 05</span>
+  </div>
+  <div class="tools" role="group" aria-label="视图工具">
+    <button id="orbit" class="tool" title="自动旋转 (R)" aria-label="自动旋转" aria-pressed="false"><svg><use href="#i-spin"/></svg><span>自转</span></button>
+    <button id="xray" class="tool" title="纵向剖视 (C)" aria-label="纵向剖视" aria-pressed="false"><svg><use href="#i-slice"/></svg><span>剖视</span></button>
+    <button id="catalog" class="tool" title="高清分件目录 (B)" aria-label="高清分件目录" aria-pressed="false"><svg><use href="#i-list"/></svg><span>分件</span></button>
+    <button id="ruler" class="tool" title="两点测距 (M)" aria-label="两点测距" aria-pressed="false"><svg><use href="#i-ruler"/></svg><span>测距</span></button>
+    <button id="reset" class="tool" title="恢复当前视角 (0)" aria-label="视角复位"><svg><use href="#i-home"/></svg><span>复位</span></button>
+    <button id="pictures" class="tool" title="查看渲染图集 (G)" aria-label="渲染图集"><svg><use href="#i-gallery"/></svg><span>图集</span></button>
+    <button id="quality" title="整箭高清网格 (D)" aria-label="整箭高清网格" aria-pressed="false" hidden>HD</button>
+    <span class="split"></span>
+    <button id="screen" class="tool" title="全屏 (F)" aria-label="切换全屏"><svg><use href="#i-expand"/></svg></button>
+    <button id="guide" class="tool" title="操作指南 (?)" aria-label="操作指南"><svg><use href="#i-help"/></svg></button>
+  </div>
+</header>
+<main id="display">
+  <div id="stage" aria-label="点选部件，拖动旋转，滚轮缩放，双击聚焦模型" tabindex="0"></div>
+  <aside class="caption" aria-live="polite">
+    <div id="eyebrow" class="mono"></div>
+    <h1 id="viewname">星舰</h1>
+    <div id="numbers"></div>
+  </aside>
+  <div id="presets" role="group" aria-label="切换局部视角"></div>
+  <div id="instruments">
+    <button id="play" class="play" title="播放或暂停演示 (空格键)" aria-label="播放或暂停演示" aria-pressed="false"><svg><use href="#i-play"/></svg><span>演示</span></button>
+    <div id="sliders"></div>
+  </div>
+  <div class="mousehint"><svg><use href="#i-mouse"/></svg><span>拖动旋转</span><span>滚轮缩放</span><span>点选部件</span><span>双击聚焦</span></div>
+  <svg id="trace" aria-hidden="true" width="100%" height="100%">
+    <path id="leaderShadow" stroke="#051629" stroke-width="3.5" fill="none"/>
+    <path id="leader" stroke="#a6e6ff" stroke-width="1.35" fill="none"/>
+    <g id="probe0" visibility="hidden"><circle r="7"/><circle class="fill" r="2.7"/></g>
+    <g id="probe1" visibility="hidden"><circle r="7"/><circle class="fill" r="2.7"/></g>
+  </svg>
+  <div id="tell" hidden>
+    <button id="partName" title="打开对应的渲染图">
+      <img id="snippet" alt="" draggable="false">
+      <span><small id="partKey"></small><b id="partTitle"></b></span>
+    </button>
+    <span id="reading" role="status"><small id="prompt"></small><b id="length"></b></span>
+    <button id="reselect" class="tool" title="重新测量" aria-label="重新测量"><svg><use href="#i-home"/></svg></button>
+    <button id="inspectPart" class="tool" aria-label="查看高清分件" title="查看高清分件 (I)" hidden><svg><use href="#i-piece"/></svg></button>
+    <button id="single" class="tool" aria-pressed="false" aria-label="单片查看" title="单片查看 (I)"><svg><use href="#i-piece"/></svg></button>
+    <button id="focusHere" class="tool" title="放大此处" aria-label="放大此处"><svg><use href="#i-target"/></svg></button>
+    <button id="unpick" class="tool" title="关闭 (Esc)" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div id="status" role="status"></div>
+  <div id="loading"><div class="loadingMark"></div><div id="message">正在载入三维模型</div></div>
+</main>
+<nav id="chooser" aria-label="组件选择"></nav>
+<nav id="rack" aria-label="高清分件导航" hidden>
+  <button id="leaveParts" title="返回原视图 (Esc)"><svg><use href="#i-next"/></svg><span>返回</span></button>
+  <button id="prevPart" title="上一件 (←)" aria-label="上一件"><svg><use href="#i-next"/></svg></button>
+  <div id="rowParts"></div>
+  <button id="nextPart" title="下一件 (→)" aria-label="下一件"><svg><use href="#i-next"/></svg></button>
+</nav>
+</div>
+<dialog id="partsBrowser" aria-labelledby="libtitle">
+  <div class="libtop">
+    <div>
+      <div class="mono smallcap">FLIGHT 05 &nbsp; / &nbsp; COMPONENTS</div>
+      <h2 id="libtitle">高清分件目录</h2>
+    </div>
+    <button class="close tool" aria-label="关闭分件目录"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <label class="libquery">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="componentSearch" type="search" autocomplete="off" spellcheck="false" aria-label="查找部件" placeholder="搜索名称、编号或 Blender 对象名" autofocus>
+  </label>
+  <div id="where" aria-label="级段筛选">
+    <button data-area="all" aria-pressed="true">全部</button>
+    <button data-area="S30">飞船</button>
+    <button data-area="B12">助推器</button>
+    <button data-area="HSR">热分离环</button>
+    <button data-area="R">猛禽</button>
+    <button data-area="fine">精细附件</button>
+  </div>
+  <div id="libhead"><span id="groupResult" role="status"></span><span>点组名查看总成，展开可选单件</span></div>
+  <div id="libresults"></div>
+  <div id="libfoot"><span>快速查看</span><button data-ref="P273">栅格舵</button><button data-ref="P157">真空猛禽</button><button data-ref="P049">右前襟翼</button><button data-ref="P091">头部贮箱</button></div>
+</dialog>
+<dialog id="tileLookup" aria-labelledby="lookHeading">
+  <button class="close tool" aria-label="关闭查找"><svg><use href="#i-close"/></svg></button>
+  <div class="mono smallcap">S30 &nbsp; / &nbsp; TPS</div>
+  <h2 id="lookHeading">定位防热瓦</h2>
+  <form id="seek">
+    <label for="reference">输入模型编号</label>
+    <div class="fields"><input id="reference" name="tile" type="number" min="1" max="18350" step="1" inputmode="numeric" required autofocus placeholder="1 - 18350"><button type="submit">定位</button></div>
+  </form>
+  <div class="regions">
+    <button data-tile="6218" title="查看筒段样例"><span>筒段</span><span>1 - 11,521</span></button>
+    <button data-tile="12345" title="查看鼻锥样例"><span>鼻锥</span><span>11,522 - 14,952</span></button>
+    <button data-tile="15058" title="查看翼面样例"><span>翼面及翼根</span><span>14,953 - 18,350</span></button>
+  </div>
+  <p>点击分区看一片样例。编号仅用于这份模型，与随附的 CSV 索引和 Blender 定位工具对应。</p>
+</dialog>
+<dialog id="manual">
+  <button class="close tool" aria-label="关闭说明"><svg><use href="#i-close"/></svg></button>
+  <div class="mono smallcap">FLIGHT 05 &nbsp; / &nbsp; 2024.10.13</div>
+  <h2>操作指南</h2>
+  <div class="instructions">
+     <div><b>旋转</b><span>左键或单指拖动，Q / E 转动画面</span></div>
+     <div><b>平移</b><span>右键、Shift 加拖动或双指同向移动</span></div>
+     <div><b>缩放</b><span>滚动滚轮或双指捏合</span></div>
+     <div><b>识别</b><span>点选部件，再点名称看近景。点空白处清除</span></div>
+     <div><b>测距</b><span>按 M 后点两个表面，显示模型直线距离。Esc 退出</span></div>
+     <div><b>聚焦</b><span>双击或双点模型上的任意位置</span></div>
+     <div><b>分解</b><span>拖动滑块，或用空格键播放装配演示</span></div>
+     <div><b>查瓦</b><span>按 T 输入模型编号，按 I 单独查看选中的瓦片</span></div>
+     <div><b>精度</b><span>按 D 切换整箭高清网格，显存较小时建议用分件目录</span></div>
+     <div><b>分件</b><span>按 B 搜索高清分件。点中零件后按 I 单独查看，← → 切件，Esc 返回</span></div>
+     <div><b>快捷键</b><span>1–7 切换组件，0 复位，C 剖视，R 自转，G 图集</span></div>
+  </div>
+  <p>按第五次试飞的 S30 和 B12 公开外观建模。翼面偏转与分级间距用于观察零件，内部结构、管线和热防护层厚度是展示性推测。模型共计 <span id="ntiles"></span> 个防热单元，数量仅指此模型。</p>
+  <p class="small">此文件可离线查看。完整可编辑工程和程序化材质保存在 Starship_F5.blend 中。</p>
+</dialog>
+<dialog id="gallery">
+  <div class="galleryHeader">
+    <button id="gridbutton" class="tool" title="全部视角" aria-label="全部视角"><svg><use href="#i-grid"/></svg><span>全部视角</span></button>
+    <div id="caption"></div>
+    <button class="close tool" aria-label="关闭图集"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div id="shelf"></div>
+  <figure id="photo">
+    <img id="still" draggable="false" alt="模型渲染"/>
+    <button id="prev" class="side" aria-label="上一张"><svg><use href="#i-next"/></svg></button>
+    <button id="next" class="side" aria-label="下一张"><svg><use href="#i-next"/></svg></button>
+  </figure>
+  <div id="filmstrip"></div>
+</dialog>
+<noscript>此文件需要在支持 JavaScript 的浏览器中打开。项目的 Views 文件夹也包含全部静态视角。</noscript>
+<script type="application/json" id="metadata">@@STATS@@</script>
+<script type="application/json" id="slides">@@VIEWS@@</script>
+<script type="application/octet-stream" id="vehicle">@@VEHICLE@@</script>
+<script type="application/octet-stream" id="detail">@@SAMPLE@@</script>
+<script type="application/json" id="manifest">@@MANIFEST@@</script>
+<!-- --vault-- -->
+<script>/* --app-- */</script>
+</body></html>

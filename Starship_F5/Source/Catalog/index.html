@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>星舰 · 第五次试飞构型 ｜ S30 + B12</title>
+<meta name="description" content="SpaceX 星舰的独立三维模型研究。打开本地三维总装、部件拆解、发射场、飞行场景和 1∶200 桌面套件，查看原图、影片与源文件。">
+<style><!--STYLES--></style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M8 4.2l9 5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8v16.4L21 12z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5C6 3 9 3 12 5c3-2 6-2 9-.5v15C18 18 15 18 12 20c-3-2-6-2-9-.5ZM12 5v15"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8.5 12H15m-6.5 4H14"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM6 8h5m-5 3h3m-3 5h12m-2-9-3 5h5z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+  <symbol id="i-invert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 3v13m-5-5 5 5 5-5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 32 42">
+    <path stroke-width="1.6" d="M16 2c-5 5-6 9-6 15v16h12V17c0-6-1-10-6-15Zm-6 19-6 9v6l6-3m12-12 6 9v6l-6-3M10 28h12"/>
+    <path stroke="var(--accent)" stroke-width="1.9" d="M13 36v2m3-2v5m3-5v2M10.6 13l-3 4v-5l4-4M21.4 13l3 4v-5l-4-4"/>
+  </symbol>
+ </defs>
+</svg>
+<a class="skip" href="#main">跳到内容</a>
+<header id="top">
+ <div class="wrap mast">
+  <a class="brand" href="#overview" aria-label="星舰首页"><svg viewBox="0 0 32 42" class="mark"><use href="#i-mark"/></svg><span>STARSHIP <b>05</b></span></a>
+  <nav id="mainNav" aria-label="跳转"><a href="#overview">概览</a><a href="#models">三维模型</a><a href="#film">影片</a><a href="#images">图集</a><a href="#files">文件</a></nav>
+  <button class="read" type="button" data-note="0"><svg><use href="#i-book"/></svg>使用说明</button>
+ </div>
+</header>
+<noscript>本地浏览器需启用 JavaScript 才能使用这个目录。也可以从文件夹直接打开 Starship_F5.blend。</noscript>
+<main id="main">
+ <section id="overview" aria-labelledby="title">
+  <div class="wrap hero">
+   <div class="picture"><img id="cover" alt="星舰总装渲染图" fetchpriority="high"></div>
+   <div class="intro">
+    <div class="eyebrow">FLIGHT 05 <span></span> 2024.10.13</div>
+    <h1 id="title">星舰</h1>
+    <div class="subtitle">SpaceX 第五次试飞构型</div>
+    <p class="vehicles"><b>S30</b> 飞船<i>+</i><b>B12</b> 超级重型助推器</p>
+    <div class="actions">
+     <a class="action primary" data-path="Starship_3D.html" id="explore"><svg><use href="#i-cube"/></svg>打开三维总装</a>
+     <a href="#film" class="action secondary" id="watch"><svg><use href="#i-play"/></svg>观看影片</a>
+    </div>
+    <a class="project" data-path="Starship_F5.blend" download><svg><use href="#i-save"/></svg>Blender 源工程<span class="dot">·</span><span id="masterSize"></span></a>
+   </div>
+   <div class="poses" aria-label="预览角度" role="group">
+    <button type="button" data-cover="01" aria-pressed="true">总装</button><button type="button" data-cover="04">迎风面</button><button type="button" data-cover="20">分级</button><button type="button" data-cover="37">纵剖</button>
+    <button class="expand" type="button" data-img="01" aria-label="查看原图" title="查看原图"><svg><use href="#i-fit"/></svg></button>
+   </div>
+  </div>
+  <dl class="wrap metrics" aria-label="总装模型数据">
+   <div><dt>总高</dt><dd>121 <span>m</span></dd></div>
+   <div><dt>筒体直径</dt><dd>9 <span>m</span></dd></div>
+   <div><dt>猛禽发动机</dt><dd>33 <span>+</span> 6</dd></div>
+   <div><dt>逐片建模的防热瓦</dt><dd>18,350</dd></div>
+   <div><dt>高清总装三角面</dt><dd>10,642,549</dd></div>
+  </dl>
+ </section>
+ <section class="wrap group" id="models">
+   <div class="headings"><h2>三维模型</h2><p>进入查看器后，拖动旋转，滚轮缩放，空格播放。</p></div>
+   <div id="shelves"></div>
+   <div class="scan">
+    <div class="scanText">
+     <span class="kicker">Z　/　0 – 121 m</span>
+     <h3>沿箭体横剖</h3>
+     <p>拖动橙线选择高度，在横剖图上查部件和测距。</p>
+     <a class="text-link" id="openSection" data-path="Starship_Sections.html">查看横剖 <svg><use href="#i-open"/></svg></a>
+    </div>
+    <div class="compare">
+     <div class="rails">
+      <img id="sideShell" alt="背风面正投影" loading="lazy"><img id="sideCut" alt="纵向剖视" loading="lazy">
+      <div class="blade"></div>
+      <input id="cut" aria-label="选择横剖高度，单位米" type="range" min="0" max="121" value="67.81" step="0.001">
+     </div>
+     <div class="markers"><span>0 m</span><output id="cutZ" for="cut"></output><span>121 m</span></div>
+    </div>
+   </div>
+   <article id="flight" aria-labelledby="flightTitle">
+    <div class="flightBoard">
+     <span class="kicker">S30 + B12　/　BLENDER</span>
+     <h3 id="flightTitle">飞行场景</h3>
+     <p>切换机位预览，按场景号和帧号在工程中复现画面。</p>
+     <div id="flightActs" role="group" aria-label="切换飞行场景"></div>
+     <div id="flightTakes" role="group" aria-label="选择机位"></div>
+     <div class="flightLinks"><a data-path="Flight/Flight_F5.blend" class="text-link" download>飞行工程 <svg><use href="#i-save"/></svg></a>
+      <button class="text-link" data-note="4">操作说明 <svg><use href="#i-book"/></svg></button></div>
+    </div>
+    <button id="flightPreview" type="button" title="打开原图"><img id="flightStill" loading="lazy" alt=""><span class="flightExpand"><svg><use href="#i-fit"/></svg></span></button>
+   </article>
+ </section>
+ <section id="film">
+  <div class="wrap group">
+   <div class="headings"><h2>展示影片</h2>
+    <div class="movieLinks">
+     <button id="openShow" type="button" class="text-link" aria-haspopup="dialog"><svg><use href="#i-play"/></svg>成果展示 · 02:18</button>
+     <button id="openReturn" class="text-link" type="button" aria-haspopup="dialog"><svg><use href="#i-play"/></svg>双臂捕获 · 8 秒竖屏</button>
+     <a data-path="Starship_F5.mp4" class="text-link">结构片 · 4K <svg><use href="#i-open"/></svg></a>
+    </div>
+   </div>
+   <div class="theater">
+    <div class="screen">
+     <video id="movie" playsinline controls preload="none" muted aria-label="星舰结构展示片"></video>
+     <button id="bigPlay" aria-label="播放影片"><svg><use href="#i-play"/></svg></button>
+     <p id="movieIssue" hidden>浏览器无法播放这段影片。可用本地播放器打开 Starship_F5.mp4。</p>
+    </div>
+    <div class="program">
+     <div class="now"><strong>章节</strong><span>01:10</span><button id="toggleCaption" type="button" aria-pressed="true">中文字幕</button></div>
+     <div id="playlist" tabindex="0" role="group" aria-label="选择章节"></div>
+    </div>
+   </div>
+   <div id="playerLine"><span id="nowTitle">01　整箭</span><span>3840 × 2160　·　30 FPS　·　无声</span></div>
+  </div>
+ </section>
+ <section class="wrap group" id="images">
+  <div class="headings">
+   <h2>原图<span class="number">112</span></h2>
+   <a class="text-link" data-path="output/pdf/Starship_F5_Atlas.pdf"><svg><use href="#i-pdf"/></svg>A3 比例图册 <svg><use href="#i-open"/></svg></a>
+  </div>
+  <div class="selectors">
+   <div id="albums" class="seg" role="group" aria-label="图集"></div>
+   <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="query" aria-label="在所有图集中搜索" placeholder="搜索全部原图" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <div id="gallery"></div>
+  <button type="button" id="more" class="action secondary">显示更多</button>
+  <p id="noImages" hidden>没有匹配的原图。<button class="text-link" id="clearImages">清除搜索</button></p>
+ </section>
+ <section id="files">
+  <div class="wrap group">
+   <div class="headings"><h2>模型与源文件</h2><button class="text-link" data-note="5">重建工程 <svg><use href="#i-book"/></svg></button></div>
+   <div class="selectors">
+    <div id="filters" class="seg" role="group" aria-label="文件分类"></div>
+    <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="lookup" aria-label="在所有文件中搜索" placeholder="名称或格式，如 GLB" autocomplete="off" spellcheck="false"></label>
+   </div>
+   <p class="filetip">文件已随项目放在本地。选择下载图标可另存一份，箭头图标可直接浏览。</p>
+   <div id="records"></div>
+   <p id="noRecords" hidden>没有匹配的文件。<button id="clearFiles" class="text-link">清除搜索</button></p>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <div class="tiles"><svg class="mark" viewBox="0 0 32 42"><use href="#i-mark"/></svg><span>STARSHIP <em>/</em> S30 + B12</span><a href="#overview">返回顶部 ↑</a></div>
+ <p>本项目根据公开资料独立建模。尺寸、瓦片数量与各项读数描述的是本作品。内部结构、活动机构、环境和动作时序均含视觉推测。</p>
+ <p>解压后请保留目录结构。三维查看器可独立离线使用，需支持 WebGL 2。桌面版尚未实物试打。</p>
+ <div class="footlinks"><button class="text-link" data-note="0">使用说明与资料来源</button><button class="text-link" data-note="1">拆解说明</button><button class="text-link" data-note="2">发射场说明</button><button class="text-link" data-note="3">桌面装配指南</button><button class="text-link" data-note="4">飞行场景</button></div>
+</footer>
+<dialog id="showPanel" aria-labelledby="showTitle">
+ <div class="lbHead">
+  <h2 id="showTitle">星舰 · 从一片瓦到一枚火箭</h2>
+  <a data-path="Starship_Showcase.mp4" aria-label="单独播放成果展示片"><svg><use href="#i-open"/></svg></a>
+  <a data-path="Starship_Showcase.mp4" download aria-label="另存展示片"><svg><use href="#i-save"/></svg></a>
+  <button type="button" data-dismiss aria-label="关闭展示片"><svg><use href="#i-close"/></svg></button>
+ </div>
+ <video id="showFilm" controls playsinline preload="none" aria-label="星舰建模成果展示片"></video>
+ <div id="showBar">
+  <button id="showPrev" type="button" aria-label="上一章"><svg><use href="#i-next"/></svg></button>
+  <select id="showChapters" aria-label="展示片章节"></select>
+  <button id="showNext" type="button" aria-label="下一章"><svg><use href="#i-next"/></svg></button>
+  <a id="show3D" class="text-link" target="_blank" rel="noopener" aria-label="打开对应三维模型"><svg><use href="#i-cube"/></svg><span>三维模型</span></a>
+  <button id="showCC" type="button" aria-pressed="false" aria-label="中文画面说明"><span>中文</span>说明</button>
+ </div>
+ <p id="showError" hidden>当前浏览器不能解码这段影片，可用本地播放器打开 Starship_Showcase.mp4。</p>
+</dialog>
+<dialog id="returnPanel" aria-labelledby="returnTitle">
+ <div class="lbHead">
+   <h2 id="returnTitle">双臂捕获　·　B12</h2>
+   <a data-path="Starbase/B12_Return.mp4" aria-label="单独打开竖屏 MP4" title="单独打开 MP4"><svg><use href="#i-open"/></svg></a>
+   <a data-path="Starbase/B12_Return.mp4" download aria-label="另存返场影片" title="另存 MP4"><svg><use href="#i-save"/></svg></a>
+   <button data-dismiss aria-label="关闭返场影片" title="关闭"><svg><use href="#i-close"/></svg></button>
+ </div>
+ <div class="returnGrid">
+  <div class="returnScreen">
+   <video id="reel" preload="none" playsinline muted tabindex="-1" aria-label="超级重型助推器返场演示"></video>
+   <p id="returnIssue" hidden>无法解码影片。请用右上方的链接单独打开 MP4。</p>
+  </div>
+  <div class="returnControls">
+   <div class="mini">STARBASE　/　FLIGHT 05</div>
+   <strong id="returnMoment">末段接近</strong>
+   <div class="returnTime">
+    <button id="reelToggle" type="button" aria-label="播放"><svg><use href="#i-play"/></svg></button>
+    <div class="stepper">
+     <button id="reelPrev" type="button" aria-label="上一帧" title="左方向键"><svg><use href="#i-arrow"/></svg></button>
+     <span><b id="returnNow">001</b> / 240</span>
+     <button id="reelNext" type="button" aria-label="下一帧" title="右方向键"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+   </div>
+   <input id="reelScrub" type="range" min="1" max="240" value="1" aria-label="返场动画帧">
+   <div id="returnEvents" aria-label="选择动作时刻"></div>
+   <p>这段 8 秒的三维演示按每秒 30 帧播放。可用左右方向键逐帧查看，或在模型里从其他角度观察同一时刻。</p>
+   <div class="returnLinks">
+    <a id="inScene" target="_blank" rel="noopener"><svg><use href="#i-cube"/></svg>本帧全景</a>
+    <a id="atPin" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>捕获销特写</a>
+   </div>
+   <small>动作时序为展示编排，尾焰和雾效仅见于影片。</small>
+  </div>
+ </div>
+</dialog>
+<dialog id="reader" aria-labelledby="readTitle">
+ <div class="readTop"><h2 id="readTitle">使用说明</h2><a id="plain" class="text-link" target="_blank" rel="noopener">打开原文 <svg><use href="#i-open"/></svg></a><button data-dismiss aria-label="关闭说明"><svg><use href="#i-close"/></svg></button></div>
+ <div class="seg" id="bookTabs" role="group" aria-label="选择说明文件"></div>
+ <article id="article" tabindex="0"></article>
+</dialog>
+<dialog id="lightbox" aria-labelledby="photoTitle">
+ <div class="inspect">
+  <div class="lbHead"><span id="photoIndex"></span><h2 id="photoTitle"></h2><a id="inspectPhoto" class="text-link" hidden aria-label="打开对应的三维拆解" target="_blank" rel="noopener"><svg><use href="#i-cube"/></svg><span>三维拆解</span></a><a id="photoNew" title="单独打开" aria-label="单独打开原图" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg></a><a id="photoSave" title="另存 PNG" aria-label="另存 PNG" download><svg><use href="#i-save"/></svg></a><button data-dismiss title="关闭" aria-label="关闭原图"><svg><use href="#i-close"/></svg></button></div>
+  <div id="pan"><img id="fullImage" draggable="false" alt=""><span id="loadFlag" role="status">正在读取原图</span></div>
+  <div class="lbFoot">
+   <div class="arrows"><button id="previous" aria-label="上一张"><svg><use href="#i-next"/></svg></button><span id="count"></span><button id="next" aria-label="下一张"><svg><use href="#i-next"/></svg></button></div>
+   <span id="dimensions"></span>
+   <div class="zoomGroup">
+    <button id="contrast" title="切换透明图背景" aria-label="切换透明图背景"><svg><use href="#i-invert"/></svg></button>
+    <button id="shrink" title="缩小" aria-label="缩小"><svg><use href="#i-minus"/></svg></button>
+    <button id="ratio" title="原始像素尺寸" aria-label="原始像素尺寸"></button>
+    <button id="enlarge" title="放大" aria-label="放大"><svg><use href="#i-plus"/></svg></button>
+    <button id="contain" title="适应窗口" aria-label="适应窗口"><svg><use href="#i-fit"/></svg></button>
+   </div>
+  </div>
+ </div>
+</dialog>
+<script id="manifest" type="application/json"><!--DATA--></script>
+<script><!--SCRIPT--></script>
+</body>
+</html>
