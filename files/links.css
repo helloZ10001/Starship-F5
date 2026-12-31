@@ -1,0 +1,3 @@
+.credits-links{max-width:100%;flex-wrap:wrap}.foot-links{flex-wrap:wrap}
+@media(max-width:780px){.credits{grid-template-columns:minmax(0,1fr)}.credits-links{display:flex;row-gap:5px;column-gap:20px;flex-wrap:wrap}.credits-links a{gap:6px}.foot-links{gap:12px}.credits p{overflow-wrap:anywhere}}
+@media(max-width:500px){.credits-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;padding-top:5px}.credits-links a{min-height:38px}.foot-links a{font-size:12px}}

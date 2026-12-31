@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><meta name="robots" content="noindex">
+<title>星舰装配手册 · 1∶200</title>
+<link rel="stylesheet" href="../files/desk.ef1218b0c8f74d.css">
+</head>
+<body>
+<div id="app">
+<header>
+<div id="brand"><a id="go-back" href="../#parts" aria-label="回到星舰展览" title="回到星舰展览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<svg viewBox="0 0 36 42" fill="none" aria-hidden="true"><path d="M22 1C18 3 14 7 13 12L5 32L12 30L18 34L21 27L27 24L30 12C31 7 30 4 29 1L22 1Z" fill="#172e3e"/><path d="M13 30L4 41M8 28L1 36M16 33L10 41" stroke="#bc641e" stroke-width="2.1"/><path d="M27 4L15 27" stroke="white" stroke-width="1.5"/></svg>
+<div><h1>桌面星舰</h1><small>FLIGHT 05　/　1:200</small></div></div>
+<div class="meta"><span>比例<b>1∶200</b></span><i class="sep"></i><span>箭体<b>605 mm</b></span><i class="sep"></i><span>含底座<b>14 件</b></span></div>
+<div class="tools"><button class="btn" id="full">全屏</button><button class="btn" id="pictures">看成品</button><button class="btn dm" id="help">装配说明</button></div>
+</header>
+<main>
+<section id="view" aria-label="桌面星舰三维预览">
+<div id="surface"></div><div id="pins"></div>
+<div id="bar"><span class="eyebrow" id="code">S30　/　B12</span><h2 id="stage">分解图</h2><span id="micro">套件比例 1∶200</span></div>
+<div id="viewOps"><button id="tags" aria-pressed="true">编号</button><button id="reset">复位</button></div>
+<div id="bottom">
+<div id="control">
+<button id="play" class="btn dm"><i>▶</i><span>合拢</span></button>
+<input id="range" type="range" min="0" max="1000" value="1000" step="1" aria-label="分解进度">
+<span id="ratio">100%</span></div>
+<div id="plates" hidden><button data-board="0">A 助推器</button><button data-board="1">B 飞船</button><button data-board="2">C 底座</button><button data-board="3">试配</button></div>
+<button id="exit" hidden>← 返回装配图</button>
+<div id="tip">拖动旋转　·　滚轮缩放　·　点选查看零件</div>
+</div>
+<div id="loading"><div id="message" role="status">正在装入 6.89 MB 的装配模型…</div><progress id="progress" max="14" value="0"></progress><button id="again" class="btn" hidden>重试三维</button></div>
+</section>
+<aside>
+<nav aria-label="视图"><button data-mode="0" class="on">整箭</button><button data-mode="1">试配</button><button data-mode="2">排板</button></nav>
+<div class="thead"><span id="caption">零件清单　/　11 种</span><span id="qty">数量</span></div>
+<div id="rows"></div>
+<section id="selection"><div id="title"><h2 id="name">整箭与底座</h2><button id="clear" aria-label="取消选择" hidden>取消</button></div>
+<div id="dims"></div><p id="story"></p><div id="actions"></div></section>
+</aside>
+</main>
+</div>
+<dialog id="photos" aria-label="套件实物比例渲染">
+<div class="top"><h2><small id="pageNo"></small><span id="photoTitle"></span></h2><button id="photoExit" aria-label="关闭">×</button></div>
+<img id="photo" alt="套件渲染">
+<footer><button class="btn" id="prev">上一张</button><span id="photoText"></span><button class="btn" id="next">下一张</button></footer>
+</dialog>
+<dialog id="guide" aria-label="装配说明">
+<div class="top"><h2>1∶200 桌面星舰</h2><button id="close" aria-label="关闭">×</button></div>
+<article>
+<h3>先试小件</h3>
+<p>整套共有 11 种正式零件，栅格舵 06 用四片，其他各一件。试配板额外提供 A、B、C 三块样件和一片 06。装配尺寸以毫米标注，标示色显示插接位置。</p>
+<div class="spread"><figure><img data-photo="Fit" alt="试配插销、插座、栅格舵和短翼根的配合方向"><figcaption>A 的两根插销从下方进入 B。06 对准横槽，C 的短翼根对准竖槽。</figcaption></figure><figure><img data-photo="Bases" alt="两级底部及飞船的两个琥珀色装配孔"><figcaption>左侧为助推器 33 个喷口，右侧为飞船 6 个喷口。两处琥珀色小孔用于连接分离环。</figcaption></figure></div>
+<p>插销单边留量为 0.25 mm，翼根和舵根为 0.22 mm。先用计划采用的材料、层高和方向试配。检查孔口、槽顶和瓦片纹理，过紧时先清掉首层溢边与残留支撑。过松时可根据试配结果微调孔补偿。此模型只验证了数字几何，尚未实物试打。</p>
+<h3>分三板制作</h3>
+<p>在「排板」切换 A、B、C，可转到床面正上方核对方向。板面按 180 × 180 mm 排列，最高为 178.15 mm。请先在切片器核对实际可用空间，预留边框和支撑空间。板 A 为助推器、分离环和四片栅格舵，板 B 为飞船和四片襟翼，板 C 为底座。</p>
+<p>各主体沿轴向直立，襟翼平放，瓦纹面朝上。圈选支撑时注意喷口间隙、分离环开窗、伸出附件和侧槽。打印板保留几何与位姿。材料、支撑、层高、填充、边框和设备参数请在切片器内设定。右侧尺寸按零件的摆放姿态给出，插头也计入。</p>
+<h3>从下往上试装</h3>
+<ol>
+<li>先将 01 的大小插销与 02 对齐，检查接缝，使两段外露管线连续。将四片 06 分别插入 02 顶部的侧槽，带凸缘的一面朝向鼻尖。</li>
+<li>将 03 放在 02 顶部，双排开窗露在外侧，带插销的一端朝上。04 底面有三大三小喷口和另外两个装配孔。大、小孔只与对应插销配合。</li>
+<li>将 05 接到 04 上，对齐迎风面的瓦纹。正对黑色隔热面，鼻尖向上，左边依次装 07、09，右边依次装 08、10。长襟翼在下，短襟翼在上，瓦纹均朝向观察者。</li>
+<li>逐个检查插销与翼根后，再根据展示需要固定。将助推器喷口居中落入 11 的圆形浅座。底座没有锁扣，整件较高，移动时请分件托住，避免按翼面提拿。</li>
+</ol>
+<div class="spread"><figure><img data-photo="Joint" alt="两端定位插销和双排热分离环"><figcaption>03 连接 02 和 04。上下两端分别由不同规格的插销定位。</figcaption></figure><figure><img data-photo="Stand" alt="底座的托环、分度圈和铭牌"><figcaption>座面将箭体抬高 20.4 mm，合装总高 625.4 mm。</figcaption></figure></div>
+<h3>浏览手册</h3>
+<p>拖动旋转，右键拖动平移，滚轮或双指缩放。点编号或零件后选「单独查看」，退出时保留原观察角度。空格播放拆合，I 单独查看，R 重置，Esc 返回。数字 1、2、3 切换整箭、试配、排板。</p>
+<p>配色供涂装参考。热防护、喷口、舵面和连接结构为桌面比例做过简化。开窗和装配插销按摆件需要设计。此套件用于静态展示。</p>
+</article>
+</dialog>
+<script type="module" src="../files/desk.802e9cb36bc2f5.js"></script>
+</body>
+</html>

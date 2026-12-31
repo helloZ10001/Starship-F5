@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="canonical" href="https://helloz10001.github.io/Starship-F5/">
+  <meta property="og:url" content="https://helloz10001.github.io/Starship-F5/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e14">
+  <title>星舰 · 从一片瓦到一枚火箭 ｜ Starship F5</title>
+  <meta name="description" content="走近 SpaceX 第五次试飞的星舰。旋转 S30 飞船和 B12 超级重型助推器，拆看一片隔热瓦，随短片飞越地球。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="星舰 · 从一片瓦到一枚火箭">
+  <meta property="og:site_name" content="Starship F5">
+  <meta property="og:description" content="一枚 121 米高的火箭，六组三维视图，八组部件拆解，112 幅建模图像。">
+  <meta property="og:image" content="https://helloz10001.github.io/Starship-F5/files/share.34cb7adf2eea4f.jpg">
+  <meta property="og:image:alt" content="S30 和 B12 越过地球的蓝色弧面，星舰模型渲染图">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preload" as="image" imagesrcset="files/h01-w960.7b20783bbbea6a.webp 960w, files/h01-w1680.b7fda657e01e18.webp 1680w, files/h01-w2560.88cc712f8bb8e9.webp 2560w" imagesizes="(max-width:580px) 125vw, (max-width:760px) 112vw, (max-width:1860px) 84vw, 1560px" fetchpriority="high">
+  <link rel="stylesheet" href="files/starship.571a43c969d09a.css">
+  <script defer src="files/hls.light.min.js"></script>
+  <script defer src="files/hls-route.js"></script>
+  <script src="files/main.a8d8a0a9afb50f03.js" type="module"></script>
+  <link rel="stylesheet" href="files/links.css">
+</head>
+<body id="top">
+  <a class="skip" href="#model">跳到三维展台</a>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 21 7.2v10L12 22l-9-4.8v-10z M3 7.2l9 5 9-5M12 12.2V22M7.5 4.6l9 5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.3 3.87c0-.76.86-1.21 1.48-.82l13.15 8.15a.97.97 0 0 1 0 1.63L7.78 20.96c-.62.39-1.48-.06-1.48-.82Z"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2.25 7"/></symbol>
+    <symbol id="spin" viewBox="0 0 24 24"><path d="M9 5.5a10 6.6 0 1 1-4.7 2.2 M5 3l4.4 2.5L6.1 10"/><circle cx="12" cy="12" r="1.4"/></symbol>
+    <symbol id="slice" viewBox="0 0 24 24"><path d="m9 4-6 3v10l6 3zm6 0 6 3v10l-6 3zM12 2v20"/></symbol>
+    <symbol id="motion-icon" viewBox="0 0 24 24"><path d="M5.5 6.6v10.8L14 12z M17 6v12"/></symbol>
+    <symbol id="switch" viewBox="0 0 24 24"><path d="M5 8h14m-4-4 4 4-4 4M19 16H5l4-4m-4 4 4 4"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="mast-inner shell">
+      <a class="mark" href="#top" aria-label="回到作品顶部"><img src="icon.svg" alt="" width="37" height="37"><b>Starship F5</b></a>
+      <nav aria-label="星舰展览">
+        <a href="#model">三维展台</a>
+        <a href="#inside">纵剖</a>
+        <a href="#film">短片</a>
+        <a href="#gallery">图集</a>
+      </nav>
+      <a class="home" href="https://github.com/helloZ10001/Starship-F5" aria-label="GitHub 仓库"><svg class="back"><use href="#next"/></svg>GitHub</a>
+    </div>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="title">
+      <div class="sky">
+        <img fetchpriority="high" src="files/h01-w1680.b7fda657e01e18.webp" srcset="files/h01-w960.7b20783bbbea6a.webp 960w, files/h01-w1680.b7fda657e01e18.webp 1680w, files/h01-w2560.88cc712f8bb8e9.webp 2560w" sizes="(max-width:580px) 125vw, (max-width:760px) 112vw, (max-width:1860px) 84vw, 1560px" width="2560" height="1440" alt="星舰从海洋和云层上方掠过，两级仍连在一起">
+      </div>
+      <div class="face shell">
+        <div class="headline">
+          <p class="eyebrow" lang="en"><i></i>SPACEX <span>/</span> FLIGHT 05</p>
+          <h1 id="title">星舰</h1>
+          <p class="subtitle">从一片瓦到一枚火箭</p>
+          <div class="cover-actions">
+            <a class="button primary" data-board href="#model"><svg><use href="#cube"/></svg>看三维模型</a>
+            <a class="watch-link" href="#film" data-watch="0"><svg><use href="#play"/></svg>看短片 <small>02:00</small></a>
+          </div>
+        </div>
+        <button class="still-link" data-plate="H01"><span>两级一体</span> <i>H01</i> <svg><use href="#screen"/></svg></button>
+      </div>
+      <div class="numbers shell">
+        <p>第五次试飞构型 <small>S30 <i>+</i> B12</small></p>
+        <dl>
+          <div><dt>整箭高度</dt><dd>121 <small>m</small></dd></div>
+          <div><dt>箭体直径</dt><dd>9 <small>m</small></dd></div>
+          <div><dt>猛禽发动机</dt><dd>33 <small>+</small> 6</dd></div>
+          <div><dt>模型隔热瓦</dt><dd>18,350 <small>片</small></dd></div>
+        </dl>
+        <a href="#model" aria-label="向下看三维展台"><svg><use href="#next"/></svg></a>
+      </div>
+    </section>
+    <section class="station section shell" id="model" aria-labelledby="model-heading">
+      <div class="heading">
+        <div><p class="eyebrow" lang="en"><span>01</span> INTERACTIVE</p><h2 id="model-heading">三维展台</h2></div>
+        <p class="deck">从整箭到一片隔热瓦，动手拆开看看。</p>
+      </div>
+      <div id="station-wrap">
+        <div id="station" class="station-panel" data-phase="idle">
+          <div class="modes" id="modes" role="group" aria-label="模型组件"></div>
+          <div class="stage" id="stage">
+            <div class="stage-tag"><i></i><span id="stage-code">S30 + B12</span></div>
+            <button id="enlarge" class="tool" title="展开三维展台" aria-label="展开三维展台"><svg><use href="#screen"/></svg></button>
+            <div id="turntable">
+              <img id="poster" src="files/01-w1920.ebd5c7e54000ca.webp" loading="lazy" decoding="async" width="1920" height="972" alt="星舰合装状态三维渲染">
+            </div>
+            <div id="invite">
+              <button id="start" class="button primary"><svg><use href="#cube"/></svg>进入三维</button>
+              <p>按需加载 <span>3.82 MB</span></p>
+            </div>
+            <div id="loader" role="status" hidden>
+              <p>装配模型 <output id="percent"></output></p><progress max="100" value="0" id="progress"></progress>
+            </div>
+            <div id="model-tools" class="floating" hidden>
+              <button data-tool="less" class="tool" title="缩小" aria-label="缩小"><svg><use href="#minus"/></svg></button>
+              <button data-tool="more" class="tool" title="放大" aria-label="放大"><svg><use href="#plus"/></svg></button>
+              <button data-tool="reset" class="tool" title="复位" aria-label="复位"><svg><use href="#reset"/></svg></button>
+            </div>
+            <button class="tool still-link" id="fallback-photo" hidden>看大图 <svg><use href="#zoom"/></svg></button>
+          </div>
+          <aside class="settings">
+            <div class="plate-copy" aria-live="polite"><h3 id="object-name">两级合装</h3><p id="object-note">拖动旋转模型，双击放大局部。</p></div>
+            <div id="views" class="choices" role="group" aria-label="观察角度"></div>
+            <div id="params"></div>
+            <div id="motion" class="motion" hidden>
+              <button data-tool="spin" aria-pressed="false"><svg><use href="#spin"/></svg>旋转</button>
+              <button data-tool="animate" aria-pressed="false"><svg><use href="#motion-icon"/></svg>演示</button>
+              <button data-tool="clip" aria-pressed="false"><svg><use href="#slice"/></svg>纵剖</button>
+            </div>
+            <p class="hint" id="gesture"><span>按住拖动旋转，滚轮缩放，右键拖动平移。双击放大或还原。</span><span>单指旋转，双指缩放。放大后拖动平移，双击还原。</span></p>
+            <p id="fallback" role="status" hidden>当前无法开启三维。可以切换视角查看渲染图，也可以<button id="retry">重试</button>。</p>
+          </aside>
+        </div>
+      </div>
+      <section id="parts" aria-labelledby="parts-heading">
+        <div class="parts-head">
+          <h3 id="parts-heading">部件拆解</h3>
+          <p>拖动时间轴，观看拆解与回装。<span>共 502 个零件，可搜索、单独查看和剖切。</span></p>
+        </div>
+        <div class="benches"><a href="files/workshop.6b3827c05428e2.html#E01" aria-label="拆解 海平面型猛禽"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e01-s.525074a4854a6c.webp"></figure><b><i>E01</i>海平面型猛禽<svg><use href="#next"/></svg></b></a>
+<a href="files/workshop.6b3827c05428e2.html#E02" aria-label="拆解 真空型猛禽"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e02-s.6be94a44f96d43.webp"></figure><b><i>E02</i>真空型猛禽<svg><use href="#next"/></svg></b></a>
+<a href="files/workshop.6b3827c05428e2.html#E03" aria-label="拆解 飞船动力舱"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e03-s.16007886ce5c08.webp"></figure><b><i>E03</i>飞船动力舱<svg><use href="#next"/></svg></b></a>
+<a href="files/workshop.6b3827c05428e2.html#E04" aria-label="拆解 助推器动力舱"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e04-s.e941be06919cb8.webp"></figure><b><i>E04</i>助推器动力舱<svg><use href="#next"/></svg></b></a>
+<a href="files/workshop.6b3827c05428e2.html#E05" aria-label="拆解 前襟翼"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e05-s.1859c463680657.webp"></figure><b><i>E05</i>前襟翼<svg><use href="#next"/></svg></b></a>
+<a href="files/workshop.6b3827c05428e2.html#E06" aria-label="拆解 后襟翼"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e06-s.eb786c26699316.webp"></figure><b><i>E06</i>后襟翼<svg><use href="#next"/></svg></b></a>
+<a href="files/workshop.6b3827c05428e2.html#E07" aria-label="拆解 栅格舵"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e07-s.4fe7aad807b8f3.webp"></figure><b><i>E07</i>栅格舵<svg><use href="#next"/></svg></b></a>
+<a href="files/workshop.6b3827c05428e2.html#E08" aria-label="拆解 热分离环"><figure><img decoding="async" alt="" width="400" height="300" data-preview="files/e08-s.b0431df8d1fa3b.webp"></figure><b><i>E08</i>热分离环<svg><use href="#next"/></svg></b></a></div>
+        <div class="related" aria-label="更多三维场景">
+          <a href="files/starbase.e04fe1467473d4.html#launch=1" id="visit-tower"><small>STARBASE</small><span>发射台与塔架</span><svg><use href="#next"/></svg></a>
+          <a href="files/starbase.e04fe1467473d4.html#pin=132" id="visit-catch"><small>B12</small><span>塔臂捕获</span><svg><use href="#next"/></svg></a>
+          <a href="files/desk.a265116cf7e8fc.html" id="visit-desk"><small>1 : 200</small><span>桌面星舰装配</span><svg><use href="#next"/></svg></a>
+        </div>
+      </section>
+      <dialog id="presentation" aria-label="展开三维展台"></dialog>
+    </section>
+    <section class="inside section" id="inside" aria-labelledby="inside-heading">
+      <div class="shell">
+        <div class="heading">
+          <div><p class="eyebrow" lang="en"><span>02</span> CUTAWAY</p><h2 id="inside-heading">钢壳之下</h2></div>
+          <p class="deck">拖动竖线对照外观与纵剖，点下方链接查看横剖。<br>内部结构为示意建模。</p>
+        </div>
+        <div class="xray">
+          <div class="ends"><span>B12<i>超级重型助推器</i></span><span>S30<i>星舰飞船</i></span></div>
+          <img class="whole" loading="lazy" fetchpriority="low" src="files/o01-s.68dea715894804.webp" data-detail="files/o01-l.9315941f347516.webp" alt="背风面正投影" width="6144" height="960">
+          <img class="open" loading="lazy" fetchpriority="low" src="files/o03-s.882b1b469e0378.webp" data-detail="files/o03-l.5ddbae74bf3314.webp" alt="剖开箭体，露出舱段、隔板和管线" width="6144" height="960">
+          <div class="ruler"><div></div></div>
+          <div class="measure" aria-hidden="true"><b><svg><use href="#switch"/></svg></b></div>
+          <input id="cut" type="range" min="0" max="1000" value="574" step="1" aria-label="调整纵剖揭开范围">
+        </div>
+        <div class="readout"><div class="markers" role="group" aria-label="纵剖位置">
+          <button data-cut="0">外观</button><button data-cut="574">级间</button><button data-cut="1000">全剖</button>
+        </div>
+        <a id="plane" href="#inside"><small></small><span>查看此处横剖</span><svg><use href="#next"/></svg></a>
+        <button data-plate="O03" class="text-link">放大剖面 <svg><use href="#zoom"/></svg></button></div>
+      </div>
+    </section>
+    <section class="theater section shell" id="film" aria-labelledby="film-heading">
+      <div class="heading">
+        <div><p class="eyebrow" lang="en"><span>03</span> FILMS</p><h2 id="film-heading">星舰放映室</h2></div>
+        <div class="reels" id="reels" role="group" aria-label="选择影片"></div>
+      </div>
+      <div class="screening">
+        <div class="now-playing">
+          <div class="screen">
+            <video id="player" controls playsinline preload="none" poster="files/h12-w960.9d315636b0c897.webp" aria-label="从一片瓦到一枚火箭"></video>
+            <button class="clapper" id="clapper" aria-label="播放影片">
+              <img src="files/h12-w960.9d315636b0c897.webp" sizes="(max-width: 900px) 100vw, 70vw" srcset="files/h12-w960.9d315636b0c897.webp 960w, files/h12-w1920.722ea66e49b37b.webp 1920w" alt="再入辉光中的星舰" width="1920" height="1080" loading="lazy" decoding="async">
+              <span><svg><use href="#play"/></svg></span>
+            </button>
+          </div>
+          <div class="inspect" role="group" aria-label="打开与当前片段对应的三维视图">
+            <span><svg><use href="#cube"/></svg><span class="tagline">三维联看</span><i id="inspect-time" hidden></i></span>
+            <a id="inspect-scene" href="#model"><span>整箭</span><svg><use href="#next"/></svg></a>
+            <a id="inspect-pin" hidden><span>捕获销特写</span><svg><use href="#next"/></svg></a>
+          </div>
+        </div>
+        <div class="program">
+          <p class="program-top"><span id="running"></span><label>清晰度 <select id="quality" aria-label="播放清晰度"></select></label></p>
+          <h3 id="film-title"></h3>
+          <p id="blurb"></p>
+          <div id="chapters" role="group" aria-label="跳转到影片章节"></div>
+          <p id="play-note" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+    <section class="archive section shell" id="gallery" aria-labelledby="gallery-heading">
+      <div class="heading">
+        <div><p class="eyebrow" lang="en"><span>04</span> PLATES</p><h2 id="gallery-heading">建模图集<sup>112</sup></h2></div>
+        <p class="deck">从发射塔到云层之上，每一张都来自同一套模型。</p>
+      </div>
+      <div id="albums" role="group" aria-label="按主题筛选图像"></div>
+      <div id="prints"></div>
+      <div class="pagination">
+        <button class="button secondary" id="loadmore">继续看图 <svg><use href="#plus"/></svg></button>
+        <span id="count" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell credits">
+      <div><h2>关于这枚星舰</h2><span lang="en">STARSHIP &nbsp; / &nbsp; FLIGHT 05</span></div>
+      <p>以 2024 年 10 月 13 日第五次试飞的 S30 和 B12 为原型，用 Blender 重建。隔热瓦数量来自模型统计。内部结构、飞行姿态、尾焰和塔臂回收过程为视觉演示。<br>本站独立制作，与 SpaceX 无隶属关系。</p>
+      <div class="credits-links"><a href="https://github.com/helloZ10001/Starship-F5/releases/tag/v2.0.0">工程下载</a><a href="https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_Showcase.mp4">下载 4K 正片</a><a href="#film">星舰放映室 <svg class="back"><use href="#next"/></svg></a>
+        <a href="#top">回到顶部 <svg class="up"><use href="#next"/></svg></a>
+        <a href="files/three.bfe119ea4fd413.txt" class="notice">开源许可</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="lightbox" aria-label="放大图像" aria-labelledby="photo-title">
+    <div class="light-top">
+      <div><span id="photo-number"></span><h2 id="photo-title"></h2></div>
+      <div>
+        <button class="tool" id="picture-less" aria-label="缩小图像" title="缩小"><svg><use href="#minus"/></svg></button>
+        <button class="scale" id="scale" aria-label="原始大小或适应窗口"></button>
+        <button class="tool" id="picture-more" aria-label="放大图像" title="放大"><svg><use href="#plus"/></svg></button>
+        <button class="tool" id="hide-picture" aria-label="关闭大图" autofocus><svg><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div class="photo-stage" id="photo-stage">
+      <div id="paper"><img alt="" draggable="false" id="picture"></div>
+      <button class="tool back" id="prev" aria-label="上一张"><svg><use href="#next"/></svg></button>
+      <button class="tool" id="next-picture" aria-label="下一张"><svg><use href="#next"/></svg></button>
+      <p role="status" id="progress-text"></p>
+    </div>
+    <div class="light-bottom">
+      <span id="photo-index" aria-live="polite"></span>
+      <button class="text-link" id="to-model">在三维中看 <svg><use href="#cube"/></svg></button>
+      <button class="text-link" id="paper-color">切换底色 <svg><use href="#switch"/></svg></button>
+    </div>
+  </dialog>
+  <noscript><div>此展览需要 JavaScript 才能操控三维模型。<a href="files/showcase-720.47a853f8366235.mp4">直接观看星舰短片</a></div></noscript>
+</body>
+</html>
+

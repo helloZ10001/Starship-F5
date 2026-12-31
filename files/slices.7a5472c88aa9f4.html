@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>星舰横剖 ｜ S30 + B12</title>
+<link rel="stylesheet" href="../files/slices.a029e8ac22e27a.css"><meta name="robots" content="noindex"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="12"/><path d="M8 20h24M20 6v28M13 2h14M13 38h14"/><path class="tone" d="M1 25 39 15M36 14l3 1-2 3M4 26l-3-1 2-3"/></symbol>
+ <symbol id="i-measure" viewBox="0 0 24 24"><path d="m2 16 14-14 6 6L8 22zM6 12l3 3m0-6 2 2m1-5 3 3"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4Z" fill="currentColor"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 3v13m-5-5 5 5 5-5"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8.8 9a3.2 3.2 0 0 1 6.4 0c0 2.8-3.2 2.7-3.2 5m0 3v.05" stroke-width="1.9"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</defs></svg>
+<div class="app">
+ <header>
+   <div class="mast"><a href="../#inside" aria-label="返回星舰纵剖" title="返回星舰纵剖"><svg class="leave" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><h1>星舰横剖</h1></a><span class="series">S30　/　B12</span></div>
+   <div id="scrub">
+     <span class="axis-label">Z</span>
+     <button type="button" id="lower" aria-label="降低剖切位置"><svg><use href="#i-minus"/></svg></button>
+     <label><input type="text" id="zvalue" aria-label="剖切高度，单位米" inputmode="decimal" value="1.620" maxlength="10" autocomplete="off" spellcheck="false"><span>m</span></label>
+     <button type="button" id="higher" aria-label="抬高剖切位置"><svg><use href="#i-plus"/></svg></button>
+     <select id="step" aria-label="微调步长"><option value="1">1 m</option><option value=".1" selected>100 mm</option><option value=".01">10 mm</option><option value=".001">1 mm</option></select>
+   </div>
+   <div id="actions">
+     <button id="measure" class="word" aria-label="平面测量" title="测量截面上两点的距离（M）" aria-pressed="false"><svg><use href="#i-measure"/></svg><span>测距</span></button>
+     <button id="grid" class="word" aria-label="坐标网格" title="坐标网格（G）" aria-pressed="true"><svg><use href="#i-grid"/></svg><span>网格</span></button>
+     <button id="theme" title="切换底色（B）" aria-label="切换底色"><svg><use href="#i-half"/></svg></button>
+     <button id="svg" class="word" title="保存当前截面的 SVG 矢量图" aria-label="另存 SVG" disabled><svg><use href="#i-save"/></svg><span>SVG</span></button>
+     <button id="help" aria-label="操作说明" title="操作说明（?）"><svg><use href="#i-help"/></svg></button>
+     <button id="browse" aria-label="查找部件和防热瓦" title="选择部件（P）"><svg><use href="#i-menu"/></svg></button>
+   </div>
+ </header>
+ <main>
+  <div id="plot">
+   <canvas id="art" aria-label="星舰的横向截面，鼻尖向尾部看"></canvas>
+   <div id="caption">
+    <div class="cap"><b id="stage">B12</b><span class="hair"></span><span id="stageRole">超级重型助推器</span></div>
+    <div class="minor" id="count">正在计算截面</div>
+    <div id="station"></div>
+   </div>
+   <div class="zoom">
+    <button id="out" aria-label="缩小" title="缩小"><svg><use href="#i-minus"/></svg></button>
+    <button id="scale" title="复位倍率" aria-label="复位倍率">1.0×</button>
+    <button id="in" aria-label="放大" title="放大"><svg><use href="#i-plus"/></svg></button>
+    <i></i>
+    <button id="reset" aria-label="显示整幅截面" title="显示整幅截面（0）"><svg><use href="#i-fit"/></svg></button>
+   </div>
+   <div id="coords"></div>
+   <div role="status" id="hint" hidden></div>
+   <div id="bubble" hidden></div>
+   <div id="empty" hidden>当前位置没有截线。移动下方的高度标记或选择其他部件。</div>
+   <div id="loading"><span></span><b>正在计算截面</b><button type="button" id="try-section" hidden>重新加载</button></div>
+  </div>
+  <div id="shade" hidden></div>
+  <aside id="panel">
+    <div class="row strong"><h2>部件索引</h2><span>651</span><button id="hidePanel" aria-label="关闭部件索引"><svg><use href="#i-close"/></svg></button></div>
+    <div class="query"><svg><use href="#i-search"/></svg><input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="名称、P274 或 T12345" aria-label="搜索部件或防热瓦"></div>
+    <section id="selected" hidden>
+      <div class="row"><b id="selectedNumber"></b><button id="clear" title="取消选择" aria-label="取消选择"><svg><use href="#i-close"/></svg></button></div>
+      <h3 id="selectedTitle"></h3><p id="selectedDetail"></p>
+      <div class="row" id="selectedControls">
+        <button id="focus">放大此处</button><button id="solo" aria-pressed="false">单独显示</button>
+      </div>
+    </section>
+    <div class="row list-title"><span id="listTitle">当前截面</span><span id="total"></span></div>
+    <div id="partList" tabindex="0" aria-label="部件列表"></div>
+    <div class="footnote">从鼻尖向下看 <i>·</i> 上方为背风面 <i>·</i> 单位 m</div>
+  </aside>
+ </main>
+ <footer>
+  <nav id="shortcuts" aria-label="预设截面"></nav>
+  <div id="strip">
+   <div id="projection" aria-hidden="true">
+     <img id="skin" alt="" draggable="false">
+     <img id="inside" alt="" draggable="false">
+     <span id="cursor"></span>
+   </div>
+   <canvas id="ruler" aria-hidden="true"></canvas>
+   <input type="range" id="height" min="0" max="121" step="0.001" value="1.62" aria-label="从发动机底部到鼻尖的剖切位置">
+   <button id="mode" title="切换剖面与表面" aria-label="切换箭体侧视图">纵剖＋背风</button>
+  </div>
+ </footer>
+</div>
+<dialog id="instructions">
+ <div class="row"><h2>横剖工具</h2><button id="dismiss" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+ <div class="notes">
+ <p>图中的线段是水平面与高清总装网格的交线。截面观察方向从鼻尖指向发动机，右侧是 +X，上方是 +Y。下方全箭图左端为助推器，右端为鼻尖。</p>
+ <h3>沿长度观察</h3>
+ <p>单击或横向拖动下方箭体。橙线左侧可显示纵剖，右侧显示外壳。用右上角的侧视图按钮切换背风面、迎风面与全长纵剖。高度按整箭底部 Z = 0 m 计。</p>
+ <p>输入高度后按回车，或按左右方向键微调。可选步长 1 m 到 1 mm。按住 Shift 用 1 mm 步长。数字键 1 至 9 跳至相应预设。</p>
+ <h3>找部件和瓦片</h3>
+ <p>点选截线可查看 P 编号与部件名。按 P 搜索全部网格，如 P274、翼根或 R-03。输入 T12345 定位单片防热瓦。点击搜索结果会跳到实际切过这个物体的一个高度。编号与主工程索引相同。</p>
+ <p>拖动平移，滚轮或双指缩放，双击近看，0 复位视角。I 单独显示选中件，再按一次还原。Esc 依次退出当前操作。</p>
+ <h3>测距与保存</h3>
+ <p>按 M 在当前平面依次选两点，靠近截线时自动吸附。读数是模型上两点之间的直线距离。第三次点击重新开始，切换高度会清空测量。G 切换网格，B 切换底色。</p>
+ <p>SVG 按当前高度、显隐、缩放和标注保存矢量视图。仅用于说明和视觉对照。共面的三角形、单点相切以及没有实际切到的位置不会形成完整闭环。细节与内部结构含推测，不能用作加工图纸。</p>
+ </div>
+</dialog>
+<noscript>请启用 JavaScript 后使用横剖工具。</noscript>
+<script type="module" src="../files/slices.83d6951e8342bd.js"></script>
+</body></html>
