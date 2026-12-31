@@ -78,7 +78,7 @@ export async function sections(items){
   const css=await output('slices',style.code,'css');
   const back='<a href="../#inside" aria-label="返回星舰纵剖" title="返回星舰纵剖"><svg class="leave" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><h1>星舰横剖</h1></a>';
   const html=get('index.html')
-    .replace('<style><!--CSS--></style>','<link rel="stylesheet" href="../'+css+'"><meta name="robots" content="noindex"><link rel="icon" href="data:," type="image/svg+xml">')
+    .replace('<style><!--CSS--></style>','<link rel="stylesheet" href="../'+css+'"><meta name="robots" content="noindex"><link rel="icon"  type="image/svg+xml">')
     .replace(/<svg viewBox="0 0 40 40" class="mark".+?<\/svg><h1>星舰横剖<\/h1>/,back)
     .replace('<b>读取横剖数据</b>','<b>正在计算截面</b><button type="button" id="try-section" hidden>重新加载</button>')
     .replace(/<script type="application\/json"[\s\S]+?<script><!--APP--><\/script>/,'<script type="module" src="../'+client+'"></script>');

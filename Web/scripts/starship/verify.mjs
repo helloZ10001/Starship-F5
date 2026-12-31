@@ -14,7 +14,7 @@ const site=join(scratch,release?'site':'preview');
 const report=JSON.parse(read(join(scratch,release?'release.json':'preview.json')));
 const pack=process.argv.includes('--pack');
 const ff=process.env.FFMPEG||'ffmpeg';
-const expected={'.html':5,'.webp':234,'.css':5,'.js':7,'.mp4':7,'.vtt':2,'.txt':1,'.bin':16,'.jpg':1};
+const expected={'.html':5,'.webp':234,'.css':5,'.js':7,'.mp4':release?10:7,'.vtt':2,'.txt':1,'.bin':16,'.jpg':1};
 async function hash(path) {
   const h=createHash('sha256');
   for await(const b of createReadStream(path))h.update(b);
@@ -41,7 +41,7 @@ for(const rel of all){
   }
   if(ext==='.vtt'){
     const v=read(file,'utf8');assert(v.startsWith('WEBVTT\n\n'));
-    assert.equal(v.split(' --> ').length-1,rel.includes('description.')?39:19);
+    assert.equal(v.split(' --> ').length-1,rel.includes('description.')?35:19);
   }
   counters[ext]=(counters[ext]||0)+1;
 }
@@ -88,7 +88,7 @@ for(const [n,k,i,end] of section.blocks){
 assert.equal(prev,triangles.length);
 for(const name of all)if(name!=='index.html')assert(seen.has(name),'Not referenced '+name);
 const home=read(join(site,'index.html'),'utf8');
-for(const ref of Object.values(report.home))assert(home.includes(ref),'Exhibition image fingerprint: '+ref);
+for(const ref of Object.values(report.home))assert(home.includes(ref),'Exhibition fingerprint: '+ref);
 const {films,items,model,starbase}=report.manifest;
 assert.equal(items.filter(i=>i.group==='pad').length,24);
 assert.ok(report.files[starbase.url]&&starbase.url.endsWith('.html'));
@@ -99,8 +99,39 @@ for(const [key,id] of [['stack','launch'],['catch','recovery']]){
 assert.equal(items.length,112);
 assert.equal(new Set(items.map(k=>k.id)).size,112);
 assert.equal(report.files[model.url].size,model.size);
-assert.deepEqual(films.map(f=>[f.seconds,f.chapters.length,f.tracks.length]),[[138,11,3],[70,19,2],[8,6,2]]);
+assert.deepEqual(films.map(f=>[f.seconds,f.chapters.length,f.tracks.length]),[[120,10,3],[70,19,2],[8,6,2]]);
+assert.equal(films[0].chapters[0][0],0);
+assert.equal(films[0].chapters[0][1],'一片瓦的背面');
 if(release){
+  const {fast}=films[0],fp=process.env.FFPROBE||'ffprobe';
+  const {indexMP4}=await import('./fragments.cjs');
+  const {alternates,...top}=fast;
+  assert.equal(alternates.length,2);
+  const audioHash=p=>execFileSync(ff,['-v','error','-nostdin','-i',p,'-map','0:a:0','-c:a','copy','-f','hash','-hash','sha256','-'],{encoding:'utf8',windowsHide:true}).trim();
+  const reference=audioHash(join(site,films[0].tracks[0].src));
+  let cadence;
+  for(const [stream,q] of [[top,1080],[alternates[0],720],[alternates[1],540]]){
+    const p=join(site,stream.src);
+    assert.equal(stream.src,'files/auto-'+q+'.'+report.files[stream.src].sha256.slice(0,14)+'.mp4');
+    assert.deepEqual(stream,{src:stream.src,...indexMP4(p,3600,true)});
+    assert.deepEqual(stream.ranges.map(r=>r[0]),top.ranges.map(r=>r[0]));
+    assert.equal(stream.type,top.type);
+    const data=JSON.parse(execFileSync(fp,['-v','error','-show_streams','-of','json',p],{encoding:'utf8',windowsHide:true}));
+    assert.equal(data.streams.length,2);
+    const [video,sound]=data.streams;
+    assert.equal(video.width,q*16/9);assert.equal(video.height,q);
+    assert.equal(video.r_frame_rate,'30/1');assert.equal(video.avg_frame_rate,'30/1');
+    assert.equal(+video.start_time,0);assert.equal(+video.duration,120);
+    assert.equal(video.color_space,'bt709');assert.equal(video.color_range,'tv');
+    assert.equal(sound.codec_name,'aac');assert.equal(+sound.sample_rate,48000);
+    assert(Math.abs(+sound.duration-120)<.023);
+    assert.equal(audioHash(p),reference);
+    const packets=JSON.parse(execFileSync(fp,['-v','error','-select_streams','a:0','-show_entries','packet=pos,pts,size,duration','-of','json',p],{encoding:'utf8',maxBuffer:8<<20,windowsHide:true})).packets;
+    const where=packets.map(pk=>[stream.ranges.findLastIndex(r=>r[1]<=Number(pk.pos)),pk.pts,pk.size,pk.duration]);
+    if(cadence)assert.deepEqual(where,cadence);else cadence=where;
+    execFileSync(ff,['-v','error','-nostdin','-xerror','-threads','4','-i',p,'-map','0:v:0','-map','0:a:0','-f','null','-'],{windowsHide:true});
+    console.log('Verified aligned stream',q,stream.ranges.length,'ranges');
+  }
   // Only public playback metadata is in films. The internal source IDs are
   // stripped at build time. Check order, resolutions and hashed paths first.
   const ids=['showcase','study','catch'];

@@ -60,7 +60,7 @@ export async function desk(three,items){
   const css=await output('desk',min.code,'css');
   const home='<a id="go-back" href="../#parts" aria-label="回到星舰展览" title="回到星舰展览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
   const page=template
-    .replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/,'<link rel="icon" href="data:," type="image/svg+xml"><meta name="robots" content="noindex">')
+    .replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/,'<link rel="icon"  type="image/svg+xml"><meta name="robots" content="noindex">')
     .replace(/<style>[\s\S]+?<\/style>/,'<link rel="stylesheet" href="../'+css+'">')
     .replace('<div id="brand">','<div id="brand">'+home)
     .replace('星舰装配手册</h1>','桌面星舰</h1>')

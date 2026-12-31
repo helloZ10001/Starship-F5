@@ -13,7 +13,7 @@ await init();
 const {items,covers}=await archive();
 const model=await mesh();
 const movies=await films();
-const three=process.env.STARSHIP_THREE||join(here,'../../node_modules/three');
+const three=process.env.STARSHIP_THREE||join(root,'node_modules/three');
 assert.equal(JSON.parse(raw(join(three,'package.json'))).version,'0.180.0');
 const bundle=async (name,opt)=>{
   const entry=file(name+'.mjs');
@@ -40,7 +40,7 @@ const cards=items.filter(p=>p.group==='parts').map(({id,mini,title})=>{
     '<b><i>'+id+'</i>'+name+'<svg><use href="#next"/></svg></b></a>'
 }).join('\n');
 const params={desk:kit.url,tower:starbase.url,benches:cards,sky:covers.H01[1680],skyset:set(covers.H01),skysizes:'(max-width:580px) 125vw, (max-width:760px) 112vw, (max-width:1860px) 84vw, 1560px',
-  share,entry,style,size:(model.size/1e6).toFixed(2),model:covers['01'][1920],whole:items.find(i=>i.id==='O01').large,
+  share,entry,style,size:(model.size/1e6).toFixed(2),model:covers['01'][1920],wholemini:items.find(i=>i.id==='O01').mini,cutmini:items.find(i=>i.id==='O03').mini,whole:items.find(i=>i.id==='O01').large,
   cut:items.find(i=>i.id==='O03').large,poster:covers.H12[960],posterset:set(covers.H12),notice,direct:movies[0].tracks[0].src};
 const html=raw(file('index.html')).replace(/@@([a-z]+)@@/g,(m,k)=>{
   if(!params[k])throw Error(k);return params[k]

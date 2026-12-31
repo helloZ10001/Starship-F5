@@ -42,10 +42,7 @@ function findShot(s){
   const {name,source}=s;
   let file,side,parts,track;
   const pick=(folder,pfx)=>path.join(folder,fs.readdirSync(folder).find(s=>s.startsWith(pfx+'_')&&s.endsWith('.png')));
-  if(name==='opening'){
-    file=locate(path.join(work, 'opening'),source).file;
-    if(draft&&source>361&&!fs.existsSync(file))file=locate(path.join(work,'test-clock'),source).file;
-  }else if(['wing','motor'].includes(name)){
+  if(['wing','motor'].includes(name)){
     const dirs=name==='motor'?['engineMaster','engine2']:['wingMaster','wing2'];
     const base=path.join(work,dirs[0]),test=path.join(work,dirs[1]);
     const use=draft&&!fs.existsSync(locate(base,source).file)?test:base;
@@ -108,7 +105,7 @@ async function draw(frame){
   }else await display(file);
   c.save();
   c.scale(width/1920,width/1920);
-  if(s.name!=='opening')graphics(c,s,g,parts,track);
+  graphics(c,s,g,parts,track);
   if(draft){
     c.fillStyle='#20252db8';c.fillRect(0,1032,413,48);
     c.font='26px Consolas';c.fillStyle='#ffffff';c.textAlign='left';c.textBaseline='middle';

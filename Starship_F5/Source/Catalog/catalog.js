@@ -556,20 +556,20 @@ locationBar();
     // The film, assembly stations and recovery rig use the same local files.
     const follow=$('show3D');
     const scenes=[
-        [0,'整箭','view=0.0'], [18,'瓦片背面','view=6.2'],[20.5,'隔热瓦分层','view=6.0'],
-        [25,'瓦片贴合','view=6.1'],[28,'迎风面','view=1.1'], [31.5,'前翼拆解','E05'],
-        [40.5,'飞船','view=1.0'],[43,'纵剖','cut'],[52,'两级分离','view=0.3'],
-        [57.5,'猛禽拆解','E01'], [64.5,'动力头','view=5.3'],[68,'两型猛禽','view=5.0'],
-        [71.5,'动力段拆解','E04'],[78,'桌面装配','kit'],[83,'整箭','view=0.0'],
-        [88,'发射台与塔架','launch=1'],[93,'两级分离','view=0.3'],[103,'飞船动力段','E03'],
-        [105.5,'飞船防热面','view=1.1'],[118,'返场全景','return=1'],[120.5,'捕获销','pin'],
-        [128.5,'双臂承托','return=159'],[132.5,'整箭','view=0.0']
+        [0,'瓦片背面','view=6.2'],[2.5,'隔热瓦分层','view=6.0'],
+        [7,'瓦片贴合','view=6.1'],[10,'迎风面','view=1.1'], [13.5,'前翼拆解','E05'],
+        [22.5,'飞船','view=1.0'],[25,'纵剖','cut'],[34,'两级分离','view=0.3'],
+        [39.5,'猛禽拆解','E01'], [46.5,'动力头','view=5.3'],[50,'两型猛禽','view=5.0'],
+        [53.5,'动力段拆解','E04'],[60,'桌面装配','kit'],[65,'整箭','view=0.0'],
+        [70,'发射台与塔架','launch=1'],[75,'两级分离','view=0.3'],[85,'飞船动力段','E03'],
+        [87.5,'飞船防热面','view=1.1'],[100,'返场全景','return=1'],[102.5,'捕获销','pin'],
+        [110.5,'双臂承托','return=159'],[114.5,'整箭','view=0.0']
     ];
     function updateModel(){
         const t=movie.currentTime;
         let [,label,route]=scenes.findLast(([s])=>t>=s)||scenes[0];
         if(route==='pin'){
-            const f=Math.min(240,1+Math.floor((t-120.5)*30+.0001));
+            const f=Math.min(240,1+Math.floor((t-102.5)*30+.0001));
             route='pin='+f;label+=' F'+String(f).padStart(3,'0');
         }
         let target='Starship_3D.html';

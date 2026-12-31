@@ -1,28 +1,28 @@
-"""Conform original recordings at 48 kHz to the exact 4,140-frame edit.
-Without the private session tracks, the final stereo mix can also be copied
+"""Conform original recordings at 48 kHz to the exact 3,600-frame edit.
+The final stereo mix can also be copied
 losslessly from the delivered film with --from-film.
 """
 from pathlib import Path
 import argparse,json,math,os,re,subprocess,wave
 import numpy as np
 RATE=48000
-LENGTH=138
-HEAD=18
+LENGTH=120
+HEAD=0
 def smp(sec):return round(sec*RATE)
 
 def inputs(root):
     found={}
-    for p in root.glob('*.wav'):
+    for p in (root/'Mechanisms.wav',root/'Score.wav'):
         with wave.open(str(p)) as audio:
             secs=audio.getnframes()/audio.getframerate()
-            if secs not in [18,25,120]:continue
+            if secs not in [25,120]:continue
             assert secs not in found and (audio.getframerate(),audio.getsampwidth(),audio.getnchannels())==(RATE,2,2)
             found[secs]=np.frombuffer(audio.readframes(audio.getnframes()),'<i2').astype('f').reshape((-1,2))/32768.
-    assert set(found)=={18,25,120}
-    return found[18],found[25],found[120]
+    assert set(found)=={25,120}
+    return found[25],found[120]
 
 def master(root,dest):
-    ui,fx,score=inputs(root)
+    fx,score=inputs(root)
     bus=np.zeros((smp(LENGTH),2),dtype='f')
     def add(track,begin,end,at,gain,fade_in=.012,fade_out=.056,pan=0):
         x=track[smp(begin):smp(end)].copy()
@@ -38,17 +38,10 @@ def master(root,dest):
         else:x*=10.**(gain/20.)
         x[:,0]*=(1.-pan)**.5
         x[:,1]*=(1.+pan)**.5
-        bus[smp(at):smp(at)+len(x)]+=x
-    # Opening. Preserve the recorded irregular cadence of the first 13 keys.
-    add(ui,0,5.13,0,11.6)
-    for at,anchor,gain,pan in [(5.36,7.94,11,-.16),(6.52,8.31,10,-.18),
-            (7.61,7.94,11.2,-.03),(8.68,10.84,8,-.035),
-            (9.96,10.47,8.2,.14),(11.51,10.84,10.5,.19)]:
-        add(ui,anchor-.09,anchor+.175,at-.09,gain,pan=pan)
-    add(ui,12.84,16.35,12.53,24.25)
-    add(ui,17.01,18,16.27,20.15)
-    add(fx,9.39,11.79,16.74,14.5,.27,.41)
-    # The score follows the opening, exactly 120 seconds.
+        start=smp(at)
+        lo,hi=max(0,start),min(len(bus),start+len(x))
+        if hi>lo:bus[lo:hi]+=x[lo-start:hi-start]
+    add(fx,9.39,11.79,-1.26,14.5,.27,.41)
     add(score,0,120,HEAD,[(0,17),(6.8,15),(8.84,11),(9.95,1.15),(11.6,1),(15.,5.1),
         (20.,5.2),(24.5,3.8),(30.,1.4),(37.8,1.3),(39.5,-.4),(42.,-.7),(46.5,-1.4),(58.9,-1.3),
         (60.05,3.5),(65.,3.5),(70.,1.3),(74.7,-.6),(79.0,-1.6),(82,-1.7),(89.95,-2.0),
@@ -121,6 +114,7 @@ def master(root,dest):
     lock(102.5+131/30,4.30,.08)
     air(110.55,15.7)
     air(114.49,10.4)
+    bus[:smp(.06)]*=np.sin(np.linspace(0,math.pi/2,smp(.06)))[:,None]
     print('Peak before mastering, dBFS:',round(20*math.log10(float(np.max(np.abs(bus)))),2))
     assert np.max(np.abs(bus))<.99
     with wave.open(str(dest),'wb') as stream:

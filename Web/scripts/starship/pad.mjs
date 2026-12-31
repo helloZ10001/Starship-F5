@@ -53,7 +53,7 @@ export async function pad(three,items){
   const back='<a class="to-film" href="../#film" aria-label="回到星舰放映室" title="回到星舰放映室"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>放映室</span></a>';
   const title='aria-label="Starbase，第五次飞行">';
   const page=get('site.html')
-    .replace('<style>/*CSS*/</style>','<link rel="stylesheet" href="../'+css+'"><meta name="robots" content="noindex"><link rel="icon" href="data:," type="image/svg+xml">')
+    .replace('<style>/*CSS*/</style>','<link rel="stylesheet" href="../'+css+'"><meta name="robots" content="noindex"><link rel="icon"  type="image/svg+xml">')
     .replace(title,title+back)
     .replace('<button id="fallback" hidden>浏览图集</button>',
       '<div class="retry-row"><button id="fallback" hidden>浏览图集</button><button id="resume" hidden>重试三维</button></div>'+back)

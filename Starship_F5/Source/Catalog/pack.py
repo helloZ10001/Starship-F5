@@ -94,7 +94,7 @@ def get_files():
     add('root','Starship_Sections.html','整箭横剖工具',title='沿轴线切片、查找网格和保存 SVG')
     add('root','Starship_F5_HD.glb','高清可动总装',title='完整分件、18 张内嵌贴图、分级和翼面动画')
     add('root','Starship_F5.glb','轻量可动总装',title='约 210 万个三角面，含分级和翼面动画')
-    add('root','Starship_Showcase.mp4','星舰建模成果展示片',title='2 分 18 秒，含提示词、制作计时与配乐')
+    add('root','Starship_Showcase.mp4','星舰建模成果展示片',title='2 分钟，含装配、飞行、回收与配乐')
     add('root','Starship_F5.mp4','4K 展示片',title='70 秒，19 个章节，可选中文字幕')
     add('root',BOOK,'A3 比例图册',title='3 页，按实际大小打印')
     for n,label,t in [

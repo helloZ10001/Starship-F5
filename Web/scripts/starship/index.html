@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080e14">
-  <title>星舰 · 从一片瓦到一枚火箭 ｜ 星舰 F5</title>
+  <title>星舰 · 从一片瓦到一枚火箭 ｜ Starship F5</title>
   <meta name="description" content="走近 SpaceX 第五次试飞的星舰。旋转 S30 飞船和 B12 超级重型助推器，拆看一片隔热瓦，随短片飞越地球。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="星舰 · 从一片瓦到一枚火箭">
-  <meta property="og:site_name" content="星舰 F5">
+  <meta property="og:site_name" content="Starship F5">
   <meta property="og:description" content="一枚 121 米高的火箭，六组三维视图，八组部件拆解，112 幅建模图像。">
   <meta property="og:image" content="@@share@@">
   <meta property="og:image:alt" content="S30 和 B12 越过地球的蓝色弧面，星舰模型渲染图">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <link rel="icon" type="image/svg+xml" href="data:,">
+  
   <link rel="preload" as="image" imagesrcset="@@skyset@@" imagesizes="@@skysizes@@" fetchpriority="high">
   <link rel="stylesheet" href="@@style@@">
   <script src="@@entry@@" type="module"></script>
@@ -38,14 +38,14 @@
   </svg>
   <header class="mast">
     <div class="mast-inner shell">
-      <a class="mark" href="#top" aria-label="回到星舰展厅顶部"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="none" stroke="#d69f68"/><path fill="currentColor" d="M18 3q-3 3-3 11v7l-4 5v3l5-2h4l5 2v-3l-4-5v-7q0-8-3-11Z"/><path stroke="#d69f68" d="M17 28v3m2-3v4"/></svg><b>星舰 F5</b></a>
+      <a class="mark" href="#top" aria-label="回到作品顶部"><svg width="37" height="37" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#0d1a2a"/><path d="M19.9 4c-3 3-4 6-4 10v10l-4 8 8-4 8 4-4-8V14c0-4-1-7-4-10Z" fill="#e9eeee"/><path d="M20 30v7" stroke="#f39845" stroke-width="2"/></svg><b>Starship F5</b></a>
       <nav aria-label="星舰展览">
         <a href="#model">三维展台</a>
         <a href="#inside">纵剖</a>
         <a href="#film">短片</a>
         <a href="#gallery">图集</a>
       </nav>
-      <a class="home" href="#top"><svg class="back"><use href="#next"/></svg>回到顶部</a>
+      <a class="home" href="#film" data-watch="0"><svg><use href="#play"/></svg>观看影片</a>
     </div>
   </header>
   <main>
@@ -60,7 +60,7 @@
           <p class="subtitle">从一片瓦到一枚火箭</p>
           <div class="cover-actions">
             <a class="button primary" data-board href="#model"><svg><use href="#cube"/></svg>看三维模型</a>
-            <a class="watch-link" href="#film" data-watch="0"><svg><use href="#play"/></svg>看短片 <small>02:18</small></a>
+            <a class="watch-link" href="#film" data-watch="0"><svg><use href="#play"/></svg>看短片 <small>02:00</small></a>
           </div>
         </div>
         <button class="still-link" data-plate="H01"><span>两级一体</span> <i>H01</i> <svg><use href="#screen"/></svg></button>
@@ -140,8 +140,8 @@
         </div>
         <div class="xray">
           <div class="ends"><span>B12<i>超级重型助推器</i></span><span>S30<i>星舰飞船</i></span></div>
-          <img class="whole" loading="lazy" src="@@whole@@" alt="背风面正投影" width="6144" height="960">
-          <img class="open" loading="lazy" src="@@cut@@" alt="剖开箭体，露出舱段、隔板和管线" width="6144" height="960">
+          <img class="whole" loading="lazy" fetchpriority="low" src="@@wholemini@@" data-detail="@@whole@@" alt="背风面正投影" width="6144" height="960">
+          <img class="open" loading="lazy" fetchpriority="low" src="@@cutmini@@" data-detail="@@cut@@" alt="剖开箭体，露出舱段、隔板和管线" width="6144" height="960">
           <div class="ruler"><div></div></div>
           <div class="measure" aria-hidden="true"><b><svg><use href="#switch"/></svg></b></div>
           <input id="cut" type="range" min="0" max="1000" value="574" step="1" aria-label="调整纵剖揭开范围">
@@ -199,7 +199,7 @@
     <div class="shell credits">
       <div><h2>关于这枚星舰</h2><span lang="en">STARSHIP &nbsp; / &nbsp; FLIGHT 05</span></div>
       <p>以 2024 年 10 月 13 日第五次试飞的 S30 和 B12 为原型，用 Blender 重建。隔热瓦数量来自模型统计。内部结构、飞行姿态、尾焰和塔臂回收过程为视觉演示。<br>本站独立制作，与 SpaceX 无隶属关系。</p>
-      <div class="credits-links"><a href="#top">星舰 F5 <svg class="back"><use href="#next"/></svg></a>
+      <div class="credits-links"><a href="#film">星舰放映室 <svg class="back"><use href="#next"/></svg></a>
         <a href="#top">回到顶部 <svg class="up"><use href="#next"/></svg></a>
         <a href="@@notice@@" class="notice">开源许可</a>
       </div>

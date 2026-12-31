@@ -1,12 +1,12 @@
-"""Join the eleven reviewed chapters, score and optional Chinese captions.
+"""Join the ten reviewed chapters, score and optional Chinese captions.
 The full-length pass decodes the muxed film and checks the video timeline and
-the text track. The intermediate chapter MP4 files are not distributed.
+the text track. The ten chapter masters are provided in Extras/Clips.
 """
 from pathlib import Path
 import argparse,sys,json,math,subprocess,os,re,struct,tempfile,hashlib
 src=Path(__file__).resolve().parent
 FPS=30
-N=4140
+N=3600
 LENGTH=N//FPS
 def clock(ms):
     s,m=divmod(ms,1000);h,s=divmod(s,3600);m0,s=divmod(s,60)
@@ -16,7 +16,7 @@ def rows(path):
 chapters=rows('chapters.json')
 cues=rows('captions.json')
 def data(tmp):
-    assert len(chapters)==11
+    assert len(chapters)==10
     meta=[';FFMETADATA1','title=星舰 · 从一片瓦到一枚火箭','artist=Starship F5',
           'comment=Blender / Cycles  |  S30 and B12  |  Independent visual study  |  Original music and sound design']
     for i,(t,name,_) in enumerate(chapters):
@@ -42,7 +42,7 @@ def verify(ff,path,preview=False):
     assert buf[4:8]==b'ftyp' and 0<buf.find(b'moov')<buf.find(b'mdat')
     s=run(ff,'-threads','5','-i',path,'-map','0:v:0','-map','0:a:0','-progress','pipe:1','-nostats','-f','null','-')
     assert int(re.findall(r'^frame=(\d+)',s,re.M)[-1])==N
-    assert 'Duration: 00:02:18.00' in s
+    assert 'Duration: 00:02:00.00' in s
     if not preview:assert '3840x2160' in s
     for term in ('Video: h264','Audio: aac','48000 Hz','stereo','bt709','30 fps','Subtitle: mov_text'):
         assert term in s,term
@@ -62,10 +62,6 @@ def mux(args):
     if args.preview and out.is_relative_to(src.parents[1]):raise ValueError('Do not place a preview in the package')
     if out.exists() and not args.replace:raise FileExistsError(out)
     if not args.preview:
-        raw=(src/'timing.js').read_text(encoding='utf-8-sig').strip()
-        assert raw.startswith('window.timing=') and raw.endswith(';')
-        timer=json.loads(raw[len('window.timing='):-1])
-        assert list(timer)==['totalMs'] and type(timer['totalMs']) is int and timer['totalMs']>0
         assert 'draft' not in args.clips.name
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         tmp=Path(temp)
@@ -81,7 +77,7 @@ def mux(args):
         ffcat.write_text('\n'.join(pieces)+'\n',encoding='utf-8')
         cmd=['-f','concat','-safe','0','-i',ffcat,'-i',args.audio,'-f','ffmetadata','-i',m,'-i',s,
             '-map','0:v:0','-map','1:a:0','-map','3:s:0','-map_metadata','2','-map_chapters','2',
-            '-c:v','copy','-c:a','copy','-c:s','mov_text','-metadata:s:s:0','language=zho',
+            '-c:v','copy','-c:a',('aac' if args.audio.suffix.lower()=='.wav' else 'copy'),'-b:a','320k','-c:s','mov_text','-metadata:s:s:0','language=zho',
             '-metadata:s:s:0','handler_name=中文画面说明','-disposition:s:0','0',
             '-metadata:s:a:0','handler_name=原创配乐与音效','-movflags','+faststart','-video_track_timescale','90000',part]
         report=run(args.ffmpeg,*cmd)

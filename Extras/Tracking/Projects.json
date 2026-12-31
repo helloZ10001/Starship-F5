@@ -1,0 +1,49 @@
+{
+  "Extras/Starship_Edit.blend": {
+    "scenes": 1,
+    "objects": 1,
+    "meshes": 0,
+    "materials": 0,
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "frame_start": 1,
+    "frame_end": 3600,
+    "markers": 10,
+    "strips": {
+      "SOUND": 1,
+      "MOVIE": 10,
+      "TEXT": 35
+    }
+  },
+  "Starship_F5/Desktop_1-200/Assembly_1-200.blend": {
+    "scenes": 3,
+    "objects": 57,
+    "meshes": 17,
+    "materials": 15
+  },
+  "Starship_F5/Exploded/Exploded_F5.blend": {
+    "scenes": 8,
+    "objects": 773,
+    "meshes": 98,
+    "materials": 56
+  },
+  "Starship_F5/Flight/Flight_F5.blend": {
+    "scenes": 3,
+    "objects": 1263,
+    "meshes": 265,
+    "materials": 78
+  },
+  "Starship_F5/Starbase/Starbase_F5.blend": {
+    "scenes": 4,
+    "objects": 1827,
+    "meshes": 371,
+    "materials": 131
+  },
+  "Starship_F5/Starship_F5.blend": {
+    "scenes": 4,
+    "objects": 1434,
+    "meshes": 292,
+    "materials": 67
+  }
+}

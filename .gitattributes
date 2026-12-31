@@ -8,3 +8,5 @@
 *.mp4 binary
 *.wav binary
 *.pdf binary
+*.webp binary
+*.gif binary

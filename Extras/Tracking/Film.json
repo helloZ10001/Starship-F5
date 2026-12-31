@@ -1,0 +1,95 @@
+{
+  "name": "Starship_Showcase.mp4",
+  "sha256": "717c8f9b46390524861070741407a7e890d9b9b1d22189f65b3acca3568d1c9a",
+  "bytes": 527150352,
+  "frames": 3600,
+  "fps": 30,
+  "duration_seconds": 120,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "pix_fmt": "yuv420p",
+      "width": 3840,
+      "height": 2160,
+      "duration": "120.000000",
+      "nb_frames": "3600",
+      "bit_rate": "34822004"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "channels": 2,
+      "sample_rate": "48000",
+      "duration": "120.000000",
+      "nb_frames": "5626",
+      "bit_rate": "312077"
+    },
+    {
+      "codec_name": "mov_text",
+      "codec_type": "subtitle",
+      "duration": "119.912000",
+      "nb_frames": "71",
+      "bit_rate": "125"
+    },
+    {
+      "codec_name": "bin_data",
+      "codec_type": "data",
+      "duration": "120.000000",
+      "nb_frames": "10",
+      "bit_rate": "19"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "title": "一片瓦的背面"
+    },
+    {
+      "start": 10.0,
+      "end": 25.0,
+      "title": "飞船与襟翼"
+    },
+    {
+      "start": 25.0,
+      "end": 39.5,
+      "title": "钢壳之下"
+    },
+    {
+      "start": 39.5,
+      "end": 50.0,
+      "title": "组装一台猛禽"
+    },
+    {
+      "start": 50.0,
+      "end": 60.0,
+      "title": "从一台到三十三台"
+    },
+    {
+      "start": 60.0,
+      "end": 75.0,
+      "title": "从桌面到塔架"
+    },
+    {
+      "start": 75.0,
+      "end": 90.0,
+      "title": "两级分离"
+    },
+    {
+      "start": 90.0,
+      "end": 100.0,
+      "title": "飞船滑行与再入"
+    },
+    {
+      "start": 100.0,
+      "end": 110.5,
+      "title": "助推器返场"
+    },
+    {
+      "start": 110.5,
+      "end": 120.0,
+      "title": "尾声"
+    }
+  ]
+}

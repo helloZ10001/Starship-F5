@@ -1,70 +1,56 @@
-# Starship Flight 5 · 星舰
+<div align="center">
 
-**S30 飞船与 B12 超级重型助推器**　·　Blender 5.2　·　总装模型高 121 米
+# Starship　/　星舰
 
-[![S30 与 B12 沿地球弧面上升的三维渲染](Gallery/flight/H01_Ascent.jpg)](Gallery/README.md)
+**第五次试飞构型　·　Ship 30　×　Booster 12**
 
-以 SpaceX 第五次试飞构型为参考的独立三维项目。可以从一片隔热瓦的背面卡槽开始，沿着箭体查看两级的剖面，再拆开猛禽发动机，最后在发射塔观察助推器回收。部分内部结构、管线和运动时序根据公开资料推测，仅供视觉展示。
+[![点击观看星舰 4K 正片 · 飞行、猛禽、分离和再入](Gallery/Showcase.webp)](https://helloz10001.github.io/Starship-F5/#film)
 
-[112 张图集](Gallery/README.md)　·　[模型使用说明](Starship_F5/使用说明.md)　·　[重新生成模型](Starship_F5/Source/重新生成.md)　·　[展示片制作提示词](Extras/Showcase-Prompt-ZH.txt)
+**[▶　播放 4K 正片　02:00](https://helloz10001.github.io/Starship-F5/#film)**　　[三维总装](https://helloz10001.github.io/Starship-F5/#model)　　[下载 4K MP4 · 527 MB](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_Showcase.mp4)
 
-## 快速上手
+[图集 · 112 张](Gallery/README.md)　 /　 [模型说明](Starship_F5/使用说明.md)　 /　 [剪辑工程](Extras/README.md)　 /　 [分组下载](Download/README.md)
 
-| 我想做什么 | 下载或打开 | 看点 |
-| --- | --- | --- |
-| 直接看三维模型 | [总装查看器 · 单文件 HTML](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship_3D.html) | 下载后用桌面浏览器打开，按空格分级，按 D 切换高清 |
-| 看制作成果 | [4K 展示片 · 02:18](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship_Showcase.mp4) | 00:18 隔热瓦分层，00:57.5 猛禽组装，02:00.5 塔臂捕获 |
-| 在 Blender 中编辑 | [总工程](Starship_F5/Starship_F5.blend) · [五个工程与打印文件](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship-F5-Project.zip) | 保持目录结构，使用 Blender 5.2 打开 |
-| 导入其他三维软件 | [轻量 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship_F5.glb) · [高清 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship_F5_HD.glb) | 两级分离、襟翼和栅格舵动画 |
-| 看工程分解 | [分件拆解](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Parts_3D.html) · [横剖工具](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship_Sections.html) · [A3 图册](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship_F5_Atlas.pdf) | 选取高度、核对部件编号，或导出截面图 |
-| 看回收与装配 | [塔架与回收](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starbase_3D.html) · [桌面版装配](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Assembly_3D.html) | 逐帧查看捕获销，或检查等比缩小模型的配合关系 |
-| 在本机运行展厅 | [独立展厅 ZIP](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/Starship-F5-Web.zip) · [使用说明](Web/README.md) | 包含三维模型、图集、影片和字幕，无需访问其他网站 |
+</div>
 
-## 获取完整作品
+正片从一片隔热瓦背后的卡槽开始。镜头拉远，瓦片逐层合拢，露出整艘飞船的轮廓。随后拆开热分离环、组装猛禽发动机，跟随两级分离、飞船再入和助推器返场。
 
-[下载还原脚本](https://github.com/helloZ10001/Starship-F5/releases/download/v1.0.0/download.py) · [浏览脚本](download.py) · [发行附件及校验值](Download/README.md) · [发行页](https://github.com/helloZ10001/Starship-F5/releases/tag/v1.0.0)
+## 观看与探索
 
-把 `download.py` 存到空文件夹，在该文件夹中用 Python 3.9 以上版本运行以下命令。仅使用 Python 标准库，无需登录 GitHub。
+正片包含 33 个镜头、10 个章节和 35 条中文字幕。点按页首预览进入放映区，可选择 4K 清晰度、章节与字幕。独立字幕有 [SRT](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship.zh-CN.srt) 与 [WebVTT](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship.zh-CN.vtt) 两种格式。
 
-```sh
-python download.py
-```
-
-脚本会下载约 3.89 GB，校验文件后在 `Full` 还原 646 个文件。保留下载缓存时请预留约 9 GB 空间。打开 **`Full/Starship_F5/打开星舰.html`** 可进入离线总目录。只要模型工程、影片、原图和离线查看器时，运行 `python download.py --only project`。
-
-仓库的 **Code → Download ZIP** 提供源文件、Blender 工程、打印文件和预览图。原图、影片、二进制模型及独立展厅随发行版分发。
-
-## Blender 场景
-
-| 工程 | 内容 |
-| --- | --- |
-| [Starship_F5.blend](Starship_F5/Starship_F5.blend) | S30、B12、热分离环、发动机和热防护系统 |
-| [Exploded_F5.blend](Starship_F5/Exploded/Exploded_F5.blend) | 动力段、发动机、襟翼、栅格舵和热分离环的拆解 |
-| [Flight_F5.blend](Starship_F5/Flight/Flight_F5.blend) | 飞行、分离、滑行和再入特写 |
-| [Starbase_F5.blend](Starship_F5/Starbase/Starbase_F5.blend) | 发射台、塔架、机械臂和助推器回收 |
-| [Assembly_1-200.blend](Starship_F5/Desktop_1-200/Assembly_1-200.blend) | 1∶200 桌面版和插接结构 |
-
-## 细节预览
-
-| 一片瓦的隔热层 | 海平面型猛禽拆解 |
+| [![总装全貌](Gallery/main/01_Starship.jpg)](https://helloz10001.github.io/Starship-F5/#model) | [![猛禽拆解](Gallery/studies/E01_Sea_level.jpg)](https://helloz10001.github.io/Starship-F5/#parts) |
 |:--|:--|
-| ![隔热瓦和固定销](Gallery/main/29_TPS_layers.jpg) | ![动力头、管路和喷管](Gallery/studies/E01_Sea_level.jpg) |
-| **33 台助推器发动机** | **塔臂与助推器回收机构** |
-| ![B12 动力段](Gallery/studies/E04_Booster_bay.jpg) | ![B12 与塔臂](Gallery/pad/R01_Catch.jpg) |
-| **飞船再入** | **1∶200 桌面装配** |
-| ![再入效果](Gallery/flight/H12_Firefall.jpg) | ![打印分件](Gallery/kit/Exploded.jpg) |
+| [三维总装与横剖](https://helloz10001.github.io/Starship-F5/#model) | [八组部件拆解](Starship_F5/Exploded/说明.md) |
+| [![两级分离](Gallery/flight/H04_Divergence.jpg)](Starship_F5/Flight/说明.md) | [![飞船再入](Gallery/flight/H12_Firefall.jpg)](https://helloz10001.github.io/Starship-F5/#film) |
+| [飞行工程与机位](Starship_F5/Flight/说明.md) | [从飞船再入到助推器返场](https://helloz10001.github.io/Starship-F5/#film) |
 
-## 在工程里查看
+另有 [70 秒结构巡览](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_F5.mp4)、[60 秒装配预览](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Assembly_Preview.mp4)、[30 秒飞行预览](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Flight_Preview.mp4) 和 [8 秒竖屏返场](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/B12_Return.mp4)。
 
-整箭有两个精度版本。轻量版含 2,098,809 个三角面，高清版含 10,642,549 个三角面。两版均带有分级与舵面动画。整箭、隔热瓦样件、独立分件、发射与回收共 10 个 GLB，均已通过 glTF Validator 检查。
+## 工程索引
 
-- [651 个网格对象](Starship_F5/Parts_index.csv)按部件编号索引。使用总装查看器中的 P 编号可以定位零件。
-- [18,350 片隔热瓦](Starship_F5/Tile_index.csv)按瓦片编号索引。在查看器中按 **T**，输入 12345 即可从整箭定位到一片瓦。
-- [8 组拆解](Starship_F5/Exploded/说明.md)包含海平面型和真空型猛禽、飞船与助推器动力段、前后襟翼、栅格舵和热分离环。
-- [桌面模型](Starship_F5/Desktop_1-200/装配指南.md)提供分件、排板和试配说明。
+模型总高 121 米。主工程包含 18,350 片隔热瓦、4 片襟翼、4 片栅格舵和两级共 39 台发动机。统计口径见[模型数据](Starship_F5/ModelStats.json)。
 
-## 项目说明
+| 研究对象 | 可编辑工程 | 离线阅读与交互 |
+| --- | --- | --- |
+| S30、B12 和热分离环 | [主工程](Starship_F5/Starship_F5.blend) | [三维查看器](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_3D.html) · [横剖工具](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_Sections.html) |
+| 发射塔与回收机构 | [发射场](Starship_F5/Starbase/Starbase_F5.blend) | [塔架与回收](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starbase_3D.html) · [场景说明](Starship_F5/Starbase/说明.md) |
+| 发动机与可动部件 | [拆解工程](Starship_F5/Exploded/Exploded_F5.blend) | [部件查看器](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Parts_3D.html) |
+| 飞行与再入 | [飞行工程](Starship_F5/Flight/Flight_F5.blend) | [镜头索引](Starship_F5/Flight/说明.md) |
+| 1∶200 桌面模型 | [打印工程](Starship_F5/Desktop_1-200/Assembly_1-200.blend) | [装配查看器](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Assembly_3D.html) · [STL 与 3MF 指南](Starship_F5/Desktop_1-200/装配指南.md) |
+| 展示片 | [剪辑包](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship-F5-Edit.zip) | [镜头脚本](Starship_F5/Source/Showcase) · [投影与定位数据](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship-Tracking.zip) |
 
-Independent 3D study of Starship Flight 5. The geometry and sequences are illustrative. This project is not affiliated with or endorsed by SpaceX.
+[高清 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_F5_HD.glb) · [便携 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_F5.glb) · [分件 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Models-Components.zip) · [PDF 图册](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_F5_Atlas.pdf) · [零件索引](Starship_F5/Parts_index.csv) · [隔热瓦索引](Starship_F5/Tile_index.csv)
 
-[来源与建模范围](Starship_F5/使用说明.md)中列出了公开参考资料。第三方组件保留各自的许可说明，包括 [Three.js](Starship_F5/Source/Viewer/THREE-LICENSE.txt)。
+## 还原完整目录
+
+从[发行页](https://github.com/helloZ10001/Starship-F5/releases/tag/v2.0.0)下载 [download.py](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/download.py)，使用 Python 3.11 或更新版本执行。完整组合需要下载约 4.96 GB。仅剪辑影片可以把 all 换为 edit。
+
+~~~sh
+python download.py --group all --dest Starship
+~~~
+
+双击 Starship/Starship_F5/打开星舰.html 浏览完整目录。用 Blender 打开 Starship/Extras/Starship_Edit.blend 编辑十段章节、混音和字幕。独立展厅从 Starship/Web 目录启动。
+
+[分组下载与校验](Download/README.md) · [重建方法](Starship_F5/Source/重新生成.md) · [展厅源代码](Web/README.md) · [静态页面构建](Pages/README.md)
+
+独立三维研究与动画作品。内部构造、飞行轨迹和回收时序用于展示模型，画面为计算机渲染。构型选择、参考资料和简化范围见模型说明。

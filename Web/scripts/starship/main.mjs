@@ -1,3 +1,4 @@
+import {showStream} from './stream-client.mjs';
 import {views,shotFor} from './views.mjs';
 const {kit,sections,starbase,workshop,items,covers,model,films,viewer}=__EXHIBIT__;
 const byId=new Map(items.map(i=>[i.id,i]));
@@ -165,7 +166,24 @@ for(const b of all('[data-tool]'))b.onclick=()=>{
   else handle?.toggle(id);
 };
 configure(0,0);phases('idle');
+// The browser can eagerly schedule lazy images several screens away.
+// Keep a compact overview for the section and load both 6K pictures together
+// as the comparison itself approaches the screen.
 const cut=$('#cut'),marks=all('[data-cut]');
+function detail(){
+  for(const image of all('.xray img[data-detail]')){
+    image.fetchPriority='auto';
+    image.src=image.dataset.detail;
+    delete image.dataset.detail;
+  }
+}
+if('IntersectionObserver' in window){
+  const inView=new IntersectionObserver(entries=>{
+    if(entries.some(row=>row.isIntersecting)){inView.disconnect();detail()}
+  },{rootMargin:'88px 0px'});
+  inView.observe($('.xray .whole'));
+  cut.addEventListener('focus',detail,{once:true});
+}else detail();
 function reveal(n) {
   cut.value=n;
   $('.xray').style.setProperty('--split',(n*.1).toFixed(1)+'%');
@@ -186,6 +204,14 @@ if(innerWidth>780&&!navigator.connection?.saveData)preference=1080;
 let info=films[0],stamp=0;
 const playButton=$('#clapper'),quality=$('#quality'),hint=$('#play-note');
 const nav=$('#chapters');
+let auto=true,feed=null,compatibility=false;
+const useAuto=()=>!!(info.fast&&auto&&showStream.supported(info.fast));
+function releaseFeed(){if(feed){feed.close();feed=null}}
+function showQuality(){
+  const opt=quality.querySelector('option[value="auto"]');
+  if(opt)opt.textContent=sourceSet&&useAuto()&&player.videoHeight?'自动 · '+player.videoHeight+'p':'自动';
+}
+player.addEventListener('resize',showQuality);
 const clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t)%60);
 const filmTabs=buttons($('#reels'),films.map(v=>v.tag),i=>{if(i!==movieIndex)pickFilm(i)});
 all('#reels button').forEach((b,i)=>b.prepend(make('small',null,clock(films[i].seconds))));
@@ -206,20 +232,21 @@ const structure=[
 ];
 let selectedRoute;
 function linkFrame(sec,cue){
-  const targetTime=movieIndex===2?sec:movieIndex===0&&sec>=120.5&&sec<128.5?sec-120.5:null;
+  const targetTime=movieIndex===2?sec:movieIndex===0&&sec>=102.5&&sec<110.5?sec-102.5:null;
   const f=targetTime===null?0:clamp(1+Math.floor(targetTime*30+.0001),1,240);
-  let v=movieIndex===1?structure[cue]:routes[cue];
+  // Route 0 is the full stack. The public film starts with the tile at route 1.
+  let v=movieIndex===1?structure[cue]:routes[movieIndex===0?cue+1:cue];
   if(movieIndex===0){
-    if(sec>=18&&sec<20.5)v=structure[6];
-    if(sec>=28&&sec<31.5)v=routes[8];
-    if(sec>=40.5&&sec<43)v=structure[1];
-    if(sec>=52&&sec<57.5)v=routes[7];
-    if(sec>=68&&sec<71.5)v=structure[16];
-    if(sec>=78&&sec<83)v=['桌面星舰装配','kit'];
-    if(sec>=83&&sec<88)v=routes[0];
-    if(sec>=103&&sec<105.5)v=structure[11];
-    if(sec>=105.5&&sec<108)v=routes[8];
-    if(sec>=132.5)v=routes[0];
+    if(sec>=0&&sec<2.5)v=structure[6];
+    if(sec>=10&&sec<13.5)v=routes[8];
+    if(sec>=22.5&&sec<25)v=structure[1];
+    if(sec>=34&&sec<39.5)v=routes[7];
+    if(sec>=50&&sec<53.5)v=structure[16];
+    if(sec>=60&&sec<65)v=['桌面星舰装配','kit'];
+    if(sec>=65&&sec<70)v=routes[0];
+    if(sec>=85&&sec<87.5)v=structure[11];
+    if(sec>=87.5&&sec<90)v=routes[8];
+    if(sec>=114.5)v=routes[0];
   }
   closeView.hidden=!f;frameLabel.hidden=!f;
   if(f){
@@ -267,12 +294,16 @@ function updateChapters(force=false){
   }
 }
 function pickFilm(i){
-  stamp++;sourceSet=false;player.pause();
+  stamp++;sourceSet=false;player.pause();releaseFeed();compatibility=false;
   filmTabs(i);
   player.removeAttribute('src');player.replaceChildren();player.load();
   movieIndex=i;info=films[i];
   chosen=info.tracks.findIndex(s=>s.q===preference);if(chosen<0)chosen=0;
   quality.replaceChildren(...info.tracks.map((s,index)=>new Option(s.q+'p',index,false,index===chosen)));
+  if(showStream.supported(info.fast)){
+    quality.prepend(new Option('自动','auto'));
+    quality.value=auto?'auto':String(chosen);
+  }
   const pic=covers[info.poster];
   const p=playButton.querySelector('img');
   p.srcset=Object.entries(pic).map(([w,src])=>src+' '+w+'w').join(', ');
@@ -295,11 +326,23 @@ function pickFilm(i){
 // Reuse one local subtitle URL across quality switches. The browser releases
 // it with the page. Keep the external track for browsers without blob support.
 let featureCaptions;
-function setSource(){
-  const video=info.tracks[chosen];
-  if(player.getAttribute('src')===video.src)return;
+function recover(){
+  if(!sourceSet||compatibility||!useAuto())return;
+  const position=player.currentTime||0,paused=player.paused;
+  compatibility=true;
+  releaseFeed();playAt(position,paused);
+}
+function setSource(sec){
+  const adaptive=useAuto()&&!compatibility;
+  const video=info.tracks[compatibility&&useAuto()?0:chosen];
+  if(adaptive&&feed){feed.aim(sec);return}
+  if(!adaptive&&player.getAttribute('src')===video.src)return;
   const subtitles=sourceSet&&player.textTracks.length?player.textTracks[0].mode==='showing':movieIndex===1;
-  player.replaceChildren();player.src=video.src;
+  releaseFeed();player.replaceChildren();player.removeAttribute('src');
+  if(adaptive){
+    try{feed=showStream.attach(player,info.fast,sec,recover)}
+    catch(_){compatibility=true;player.src=info.tracks[0].src}
+  }else player.src=video.src;
   if(info.vtt){
     const track=make('track');track.kind='subtitles';track.label='简体中文';track.srclang='zh-CN';
     const fallback=info.vtt;
@@ -314,12 +357,12 @@ function setSource(){
     player.append(track);
     track.track.mode=subtitles?'showing':'disabled';
   }
-  player.load();sourceSet=true;
+  if(!feed)player.load();sourceSet=true;showQuality();
 }
 function playAt(sec=0,pause=false){
   const seq=++stamp;hint.hidden=true;
   playButton.hidden=true;handle?.pause();
-  setSource();
+  setSource(sec);
   if(sec>0||player.readyState>0){
     const seek=()=>{if(seq===stamp)player.currentTime=sec+(movieIndex===2?.003:.001)};
     if(player.readyState>=1)seek();
@@ -333,15 +376,22 @@ function playAt(sec=0,pause=false){
   });
 }
 player.addEventListener('play',()=>{playButton.hidden=true;hint.hidden=true;handle?.pause()});
+player.addEventListener('waiting',()=>{
+  if(feed&&player.currentTime>.1&&!player.paused&&!player.seeking)feed.starving();
+});
 player.addEventListener('error',()=>{
   if(!sourceSet)return;
+  if(feed&&useAuto()&&!compatibility){recover();return}
   hint.textContent='暂时无法播放，请更换清晰度或重新打开影片。';hint.hidden=false;playButton.hidden=false;
 });
 player.addEventListener('timeupdate',()=>updateChapters());
 player.addEventListener('pause',()=>updateChapters(true));
 player.addEventListener('seeked',()=>updateChapters(true));
 quality.onchange=()=>{
-  chosen=Number(quality.value);preference=info.tracks[chosen].q;
+  if(info.fast)auto=quality.value==='auto';
+  compatibility=false;
+  if(quality.value!=='auto'){chosen=Number(quality.value);preference=info.tracks[chosen].q}
+  showQuality();
   if(sourceSet)playAt(player.currentTime,player.paused);
 };
 playButton.onclick=()=>playAt(0);
@@ -353,6 +403,17 @@ window.addEventListener('pagehide',()=>player.pause());
 const favorites=['H01','12','H02','05','E04','H06','17','F01','H12','29','P07','N01'];
 const topics={best:'精选',main:'星舰',flight:'飞行',pad:'发射场',parts:'拆解',desk:'桌面版',plate:'正投影'};
 const albums=Object.keys(topics).map(key=>key==='best'?favorites.map(find):items.filter(pic=>pic.group===key));
+// Reserve the grid layout but wait to request each print until its row
+// approaches the viewport. A link to the cinema should load the movie first.
+const prints='IntersectionObserver' in window?new IntersectionObserver(rows=>{
+  for(const {isIntersecting,target} of rows)if(isIntersecting){
+    prints.unobserve(target);
+    if(target.isConnected&&target.dataset.print){
+      target.src=target.dataset.print;
+      delete target.dataset.print;
+    }
+  }
+},{rootMargin:'164px 0px'}):null;
 let album=0,limit=0;
 const choices=buttons($('#albums'),Object.values(topics),i=>drawAlbum(i));
 all('#albums button').forEach((b,i)=>b.append(make('small',null,albums[i].length)));
@@ -361,7 +422,9 @@ function addSheet(){
   const end=Math.min(limit+12,list.length);
   for(const pic of list.slice(limit,end)){
     const thumb=make('span','thumb'),im=make('img');
-    im.src=pic.mini;im.alt='';im.loading='lazy';im.decoding='async';im.width=pic.w;im.height=pic.h;
+    im.alt='';im.loading='lazy';im.decoding='async';im.width=pic.w;im.height=pic.h;
+    if(prints){im.dataset.print=pic.mini;prints.observe(im)}
+    else im.src=pic.mini;
     thumb.append(im);
     const tag=make('span','tag');tag.append(make('i',null,pic.id),pic.title,icon('zoom'));
     const tile=make('button','print '+pic.group+(pic.w/pic.h>4?' spread':''));
@@ -373,7 +436,7 @@ function addSheet(){
   $('#count').textContent=pad(end)+' / '+pad(list.length);
 }
 function drawAlbum(i){
-  choices(i);album=i;limit=0;$('#prints').dataset.current=Object.keys(topics)[i];$('#prints').replaceChildren();addSheet();
+  prints?.disconnect();choices(i);album=i;limit=0;$('#prints').dataset.current=Object.keys(topics)[i];$('#prints').replaceChildren();addSheet();
 }
 drawAlbum(0);
 $('#loadmore').onclick=()=>{

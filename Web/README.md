@@ -1,36 +1,32 @@
-# 星舰 F5 · 独立交互展厅
+# 星舰 F5 · 独立互动展厅
 
-可在浏览器中旋转和拆开星舰、沿高度查看剖面、放大 112 张图、跟随影片跳转到对应的三维部件。模型、图片、字幕和影片都从本机读取。
+> [在线展厅](https://helloz10001.github.io/Starship-F5/) · [分组下载与校验](../Download/README.md) · [全部发行附件](https://github.com/helloZ10001/Starship-F5/releases/tag/v2.0.0)
+>
+> 网页版的图片链接使用预览图。原图、视频与配套媒体按目录保存在发行附件中。以下本地路径适用于恢复后的工程。
 
-## 直接观看
+先解压，再从本目录启动本地服务。使用 Python 3.10 或更高版本。
 
-下载发行页中的 **Starship-F5-Web.zip**，解压并进入 `Web` 文件夹。在已安装 Node.js 24 的电脑上执行
+~~~sh
+python serve.py
+~~~
 
-```sh
-node scripts/starship/preview.mjs
-```
+打开终端显示的本机地址，按 Ctrl + C 停止。也可以指定端口，例如 **python serve.py 8178**。服务仅监听本机。浏览器需要启用 JavaScript 和 WebGL 2。影片、章节、字幕、模型、材质与图片均由 site 目录提供。不要用文件管理器直接双击网页。
 
-然后打开 [本机展厅](http://127.0.0.1:4327/cinema/starship/)。按 Ctrl+C 可以停止服务。浏览器需要 WebGL 2 和 H.264 支持。直接观看无需安装 npm 依赖。服务只在本机回环地址上监听，只返回清单里的文件。
+如要自托管，请把 site 的内容整体放入同一目录，保持子目录不变，并允许 HTTP Range 请求。
 
-| 入口 | 操作 |
-| --- | --- |
-| [放映室](http://127.0.0.1:4327/cinema/starship/#film) | 选择 720p、1080p 或 2160p。第 18 秒进入隔热瓦特写，第 57.5 秒开始拆解猛禽。 |
-| [总装](http://127.0.0.1:4327/cinema/starship/#model) | 切换整箭、飞船、助推器和局部分件，旋转并拖动分解滑杆。 |
-| [图集](http://127.0.0.1:4327/cinema/starship/#gallery) | 按主题查看大图、放大并拖动。 |
+## 影片和模型
 
-## 从源码重新生成
+在放映室观看 2 分钟的展示片，按章节跳到对应零件。另有 70 秒结构巡览和 8 秒竖屏返场。装配、横剖、零件拆解、发射场与图库均可交互。
 
-仓库中的 `Web` 保存构建脚本。先用项目根目录的 `python download.py` 还原完整模型，再将 `STARSHIP_ROOT` 指到解压后的 `Starship_F5`。从源码构建需 Node.js 24、npm 和含 libx264 的 FFmpeg。下面是从仓库根目录开始的 PowerShell 示例。
+## 重新生成
 
-```powershell
-$env:STARSHIP_ROOT = (Resolve-Path -LiteralPath ./Full/Starship_F5).Path
-Set-Location Web
+使用完整发行包，保持 Web 与 Starship_F5 同级。安装带 libx264 的 FFmpeg、ffprobe 和 Node.js 24 后，在 Web 目录依次执行以下命令。
+
+~~~sh
 npm ci
 npm run build
 npm run check
 npm start
-```
+~~~
 
-使用发行包还原全部内容时，若 `Web` 与 `Starship_F5` 同级，可省略 `STARSHIP_ROOT`。如果 FFmpeg 未加入 PATH，请把 `FFMPEG` 设置为可执行文件的绝对路径。
-
-发布目录为 `output/starship/site`，清单在 `output/starship/release.json`。对外部署时，只提供清单中的静态文件。保持目录结构，启用多媒体和二进制文件的 HTTP Range 请求。第三方组件使用其各自的许可，Three.js 的许可文本随构建输出提供。
+构建脚本从上一级的 Starship_F5 读取建模资产和影片，输出到 Web/output/starship。可以用 STARSHIP_ROOT 指定建模根目录。源代码下的 preview 服务使用构建结果。serve.py 使用本目录内随包提供的 site。

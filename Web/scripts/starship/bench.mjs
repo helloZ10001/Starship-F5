@@ -116,7 +116,7 @@ export async function bench(three,items){
     '<div><p>暂时无法加载三维模型，已切换到拆解图。</p><h2 id="alt-title"></h2></div>'+
     '<a id="full-image" aria-label="单独打开大图"><img id="alt-image" alt=""></a><nav id="sheet-list" aria-label="选择拆解图"></nav></section>';
   let shell=get('index.html').replace(/<meta http-equiv="Content-Security-Policy".*?>/,
-    '<meta name="robots" content="noindex"><link rel="icon" href="data:," type="image/svg+xml">')
+    '<meta name="robots" content="noindex"><link rel="icon"  type="image/svg+xml">')
     .replace('<style>/* --style-- */</style>','<link rel="stylesheet" href="../'+css+'">')
     .replace('<!-- --license-- -->','')
     .replace('<header class="top">','<header class="top">'+back)

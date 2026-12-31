@@ -1,5 +1,7 @@
 # 星舰图集 · Flight 5
 
+[播放正片](https://helloz10001.github.io/Starship-F5/#film) · [返回作品首页](../README.md)
+
 点按预览图可以单独查看。每张图下方标出了对应的原始 PNG 文件名。
 
 [下载全分辨率原图](../Download/README.md)

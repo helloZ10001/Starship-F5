@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {input,hash,raw,output,scratch,source,release,site,written} from './env.mjs';
+import {addStreaming} from './stream.mjs';
 const ff=process.env.FFMPEG||'ffmpeg';
 const cuts=[
   [0,"整箭","第五次试飞构型  ·  S30 飞船与 B12 超级重型助推器"],
@@ -28,7 +29,7 @@ const cuts=[
   [64,"合装复位","分级部件复位  ·  完成合装"]
 ];
 const features=[
-  {id:'showcase',src:'Starship_Showcase.mp4',tag:'展示片',poster:'H12',title:'从一片瓦到一枚火箭',seconds:138,
+  {id:'showcase',src:'Starship_Showcase.mp4',tag:'展示片',poster:'H12',title:'从一片瓦到一枚火箭',seconds:120,
     alt:'星舰迎风面掠过暗红的地平线',note:'从隔热瓦的卡槽出发，沿着整枚火箭走到发射塔。原声配乐，含飞行和回收演示。',
     chapters:[]},
   {id:'study',src:'Starship_F5.mp4',tag:'结构巡览',poster:'01',title:'从整箭靠近细节',seconds:70,
@@ -51,25 +52,26 @@ async function clip(f,q){
   const src=input(f.src);
   const srcHash=await sha(src);
   let file=src;
-  if(release){
+  if(release||f.id==='showcase'){
     const cache=join(scratch,'exports');
     await mkdir(cache,{recursive:true});
     const dim=(f.id==='catch'?q+':'+q*16/9:q*16/9+':'+q);
     const bit=q===720?3150:q===1080?6900:19500;
-    const opts=['-map','0:v:0',...(f.id==='showcase'?['-map','0:a:0','-c:a','copy']:['-an']),
+    const head=[];
+    const opts=['-map','0:v:0',...(f.id==='showcase'?['-map','0:a:0','-af','atrim=end_sample=5760000,asetpts=N/SR/TB','-c:a','aac','-ar','48000','-b:a','320k','-force_key_frames',f.chapters.map(([t])=>t).join(',')]:['-an']),
       '-sn','-dn','-map_metadata','-1','-map_chapters','-1',
       '-vf','scale='+dim+':flags=lanczos:out_color_matrix=bt709,setsar=1',
-      '-c:v','libx264','-preset','slow','-crf',q===2160?'18.5':'19.5',
-      '-maxrate',bit+'k','-bufsize',(bit*2)+'k','-threads','7','-profile:v','high',
+      '-c:v','libx264','-preset','slow','-crf',f.id==='showcase'?'17':q===2160?'18.5':'19.5',
+      '-maxrate',bit+'k','-bufsize',(bit*2)+'k','-threads',f.id==='showcase'?'14':'7','-profile:v','high',
       '-g',f.id==='catch'?'15':'60','-keyint_min','12','-pix_fmt','yuv420p',
       '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',
       '-movflags','+faststart','-metadata','title='+f.title];
-    const sig=hash(JSON.stringify([opts,srcHash]));
+    const sig=hash(JSON.stringify([...head,opts,srcHash]));
     file=join(cache,key+'.'+sig.slice(0,16)+'.mp4');
     if(!existsSync(file)||!existsSync(file+'.sha')||raw(file+'.sha')!==await sha(file)){
       console.log('Encoding',key);
       const temp=join(cache,key+'.partial.mp4');
-      execFileSync(ff,['-nostdin','-hide_banner','-v','error','-xerror','-y','-threads','3','-i',src,...opts,temp],{windowsHide:true});
+      execFileSync(ff,['-nostdin','-hide_banner','-v','error','-xerror','-y','-threads','3',...head,'-i',src,...opts,temp],{windowsHide:true});
       const result=execFileSync(ff,['-nostdin','-hide_banner','-v','error','-xerror','-threads','4','-i',temp,'-progress','pipe:1','-nostats','-f','null','-'],{encoding:'utf8',windowsHide:true});
       assert.equal(Number([...result.matchAll(/^frame=(\d+)/gm)].at(-1)?.[1]),f.seconds*30);
       await rename(temp,file);await writeFile(file+'.sha',await sha(file));
@@ -86,7 +88,9 @@ export async function films(){
   const data=[];
   const chapters=join(source,'Source/Showcase/chapters.json');
   assert(existsSync(chapters));
-  features[0].chapters=JSON.parse(raw(chapters));
+  const sourceChapters=JSON.parse(raw(chapters));
+  assert.equal(sourceChapters[0][0],0);
+  features[0].chapters=sourceChapters;
   for(const f of features){
     const {id,src,...record}=f;
     record.tracks=[];
@@ -97,18 +101,14 @@ export async function films(){
       assert.equal(cues.at(-1)[1],f.seconds);
       const all=cues.map(([a,b,line],i)=>{
         assert(a<b&&a===(i?cues[i-1][1]:0));
-        // Keep the optional captions clear of the controls in the UI sequence.
-        // The speed tooltip occupies the upper left during the third cue.
-        const placement=b<=features[0].chapters[1][0]
-          ? ' line:10%'+(i===2?' position:60%':'')
-          : '';
-        return time(a+.068)+' --> '+time(b-.088)+placement+'\n'+line+'\n';
+        return time(a+.068)+' --> '+time(b-.088)+'\n'+line+'\n';
       }).join('\n');
       // Reuse the same small timed-text file in the player bundle. Turning
-      // captions on during the opening must not wait behind the MP4 transfer.
+      // captions on during playback must not wait behind the MP4 transfer.
       record.inlineVtt='WEBVTT\n\n'+all;
       record.vtt=await output('description',record.inlineVtt,'vtt');
     }
+    if(id==='showcase'&&release)await addStreaming(record,sha);
     data.push(record);
   }
   return data;

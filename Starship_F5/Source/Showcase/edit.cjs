@@ -2,7 +2,6 @@
 // The edit uses 30 fps throughout. The third column is a real source frame,
 // not an interpolation index. Negative or zero strides mean reverse or hold.
 const list=[
-  ['opening',540,1],
   ['sockets',75,706],
   ['layers',135,571],
   ['skin',90,570,-1],
@@ -44,7 +43,7 @@ for(const [name,n,first,step=1] of list){
   const i=chapters.findLastIndex(([t])=>t*fps<=start);
   shots.push({name,n,first,step,start,end:start+n,chapter:i+1});start+=n;
 }
-if(start!==fps*138)throw Error('Running time '+start);
+if(start!==fps*120)throw Error('Running time '+start);
 for(const [t] of chapters)if(!shots.some(s=>s.start===t*fps))throw Error('Chapter at '+t);
 const positions=frame=>{
   if(!Number.isInteger(frame)||frame<1||frame>start)throw Error('Frame '+frame);
