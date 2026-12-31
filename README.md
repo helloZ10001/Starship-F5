@@ -41,6 +41,12 @@
 
 [高清 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_F5_HD.glb) · [便携 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_F5.glb) · [分件 GLB](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Models-Components.zip) · [PDF 图册](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/Starship_F5_Atlas.pdf) · [零件索引](Starship_F5/Parts_index.csv) · [隔热瓦索引](Starship_F5/Tile_index.csv)
 
+## 结构巡览原图
+
+[55 张原生 4K 局部画面](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0-studies/F5_4K_Plates.zip) · [六组快门对照](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0-studies/F5_Shutter_Comparison.zip) · [逐帧目录与短片字幕](Download/Studies/README.md)
+
+原图来自 70 秒结构巡览中的隔热瓦背部卡位和热分离环片段。此外收录 12 张同机位快门对照图，以及结构、装配、飞行三部短片的外置中文字幕。
+
 ## 还原完整目录
 
 从[发行页](https://github.com/helloZ10001/Starship-F5/releases/tag/v2.0.0)下载 [download.py](https://github.com/helloZ10001/Starship-F5/releases/download/v2.0.0/download.py)，使用 Python 3.11 或更新版本执行。完整组合需要下载约 4.96 GB。仅剪辑影片可以把 all 换为 edit。
@@ -54,3 +60,5 @@ python download.py --group all --dest Starship
 [分组下载与校验](Download/README.md) · [重建方法](Starship_F5/Source/重新生成.md) · [展厅源代码](Web/README.md) · [静态页面构建](Pages/README.md)
 
 独立三维研究与动画作品。内部构造、飞行轨迹和回收时序用于展示模型，画面为计算机渲染。构型选择、参考资料和简化范围见模型说明。
+
+展厅组件的许可说明见 [Three.js](Starship_F5/Source/Viewer/THREE-LICENSE.txt) 和 [hls.js](Pages/HLS-LICENSE.txt)。

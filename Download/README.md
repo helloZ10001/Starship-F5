@@ -42,6 +42,8 @@ python download.py --group edit --cache Packages --verify
 
 单独下载 Starship-F5-Edit.zip 即可进入剪辑。若要按三维定位点重制标注，请一并使用 Starship-Tracking.zip 和 Starship-F5-Project.zip。
 
+另有 [4K 局部原图、快门对照和短片字幕](Studies/README.md)，可在[补充发行版](https://github.com/helloZ10001/Starship-F5/releases/tag/v2.0.0-studies)单独下载。
+
 ## 发行附件索引
 
 链接对应当前固定版本。只有原件的组成部分会列入完整组合，同内容的便携包或单文件仍可独立下载。
